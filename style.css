@@ -2,9 +2,9 @@ html {
   height: 100%;
   width: 100%;
 }
-
 /* après */
-body {
-  background-image: url('pantheon.jpg');
-  background-size: cover;
+body{
+  background-image:url('cinemafond.png');
+  background-size:cover;
+  background-repeat: no-repeat;
 }
