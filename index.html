@@ -215,6 +215,44 @@
         };
 
         $(shtml).dialog(oOption);
+
+        let timerVideo = null;
+        let FsceneCoursePoursuite = function () {
+        Fstop();
+        clearTimeout(timerVideo);
+
+        let shtml = '<div style="text-align:center">';
+        shtml += '<p>Cours ! Il est juste derrière toi...</p>';
+        shtml += '<video src="CoursePoursuite.mp4" autoplay playsinline style="width:100%; max-height:280px;"></video>';
+        shtml += '<p id="msgAttente" style="color:#aaa; font-size:13px;">Regarde la séquence (15 secondes)...</p>';
+        shtml += '</div>';
+
+        let $dial = $(shtml).dialog({
+    title: 'Course poursuite',
+    show: { effect: 'blind' },
+    width: 500,
+    closeOnEscape: false,
+    open: function () {
+      $(this).parent().find('.ui-dialog-titlebar-close').hide();
+    },
+    buttons: {
+      'Continuer': function () {
+        clearTimeout(timerVideo);
+        $(this).dialog('close').dialog('destroy').remove();
+        Fscene7(); // remplace par la scène suivante de ton choix
+      }
+    }
+  });
+
+  let $boutons = $dial.parent().find('.ui-dialog-buttonpane button');
+  $boutons.prop('disabled', true).css('opacity', 0.4);
+
+  timerVideo = setTimeout(function () {
+    $boutons.prop('disabled', false).css('opacity', 1);
+    $('#msgAttente').text('À toi de jouer !');
+    $dial.parent().find('.ui-dialog-titlebar-close').show();
+  }, 15000);
+};
       }; // fin Fscene7
 
       // Fscene6
