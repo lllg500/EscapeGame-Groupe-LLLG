@@ -44,13 +44,26 @@
 </head>
 
 <body>
+  
+  <div id="chrono"></div>
+  <div id="carnet"></div>
+  <div id="noir"></div>
+  <div id="voix"></div>
+  <div id="miniTimer"></div>
 
   <script>
     $(document).ready(
       function () {
 
         let codevalide = "absent"
+        let tempsRestant = 600 // 10 minutes    
+        let iChrono = null // chrono global
+        let iMini = null // mini-timer des scènes dangereuses
+        let iType = null // texte lettre par lettre
+        let enTransition = false // évite les doubles clics pendant un fondu
+        let nomJoueur = 'spectateur'
 
+  
         // Fplay
         let Fplay = function (Pfile) {
           let oAudio = $('<audio autoplay id="idFX"> <source src="' + Pfile + '"></audio>')
@@ -105,8 +118,11 @@
           // Jouer son splash.mp3
           Fplay('SCENE11.mp3')
 
+          let rang = tempsRestant > 300 ? 'Survivant légendaire 🏆' : (tempsRestant > 120 ? 'Rescapé 😅' : 'Sorti de justesse... vous avez eu chaud ! 🍿')
           let shtml = '<div>'
-          shtml += '<p> Tu reussis à sortir du cinema !  Bravo ! </p>'
+          shtml += '<p> Le code fonctionne ! Tu reussis à sortir du cinema.  Bravo !' +nomJoueur + '! </p>'
+          shtml += '<p>Temps restant : <b>' + FtempsTexte() + '</b></p>'
+          shtml += '<p>Ton titre : <b>' + rang + '</b></p>'
           shtml += '<hr/>'
           shtml += '<center><img src="lasortie.jpeg"></center>'
           shtml += '</div>'
@@ -407,19 +423,44 @@
           $(shtml).dialog(oOption)
         } // fin de Fscene1
 
-        // FDEPART
+        // FDEPART : intro + nom joueur 
         let Fdepart = function () {
           Fstop()
-          FstopZIK()
+          FstopZIK()  
+          
+          // remise à zéro de la partie
+          tempsRestant = 600
+          lampeTrouvee = false
+          indices = ['?', '?', '?']
+          $('#chrono').hide().removeClass('danger critique')
+          $('#carnet').hide()
 
-          let shtml = '<div>'
-          shtml += '<p>Bienvenu dans mon jeu</p>'
+          let shtml = '<div style="text-align:center">'
+          shtml += '<p>Vendredi, 21h30 - Cinéma Horrescape : La Dernière Séance.</p>'
           shtml += '<hr/>'
+          shtml += '<p>Tu décides d\'aller voir le dernier film projeté dans le vieux cinéma de ta ville. La séance commence.</p>'
+          shtml += '<p>Le film te semble étrange. Pendant la projection, tu as l\'impression que les personnages te regardent à travers l\'écran.</p>'          
+          shtml += '<p>23h48, le générique commence. Les lumières se rallument. Tu es seul dans la salle.</p>'          
+          shtml += '<p>Tu te lèves pour partir, mais lorsque tu arrives devant les portes, impossible des les ouvrir : elles sont vérouillées.</p>'          
+          shtml += '<p>Tu tentes d\'appeler tes amis mais plus aucun réseau. Soudain l\'écran géant se rallume. Un message apparaît : Merci d\'avoir assisté à cette séance. Pour quitter le cinéma, vous devrez terminer le jeu. Vous avez 10 minutes. Bonne chance.</p>'          
+          shtml += '<p>Un compte à rebours apparaît. Tu comprends vite que le cinéma ne te laissera pas sortir aussi facilement.</p>'                   
           shtml += '<center><img src=""></center>'
+          shtml += '<hr/>'
+          shtml += '</div>'
+          shtml += '</div>'
+          shtml += '<p>Comment t\'appelles-tu, spectateur ?</p>'
+          shtml += '<input type="text" id="nomJoueur" placeholder="Ton nom..." maxlength="20" style="width:80%;text-align:center">'
+          shtml += '<p id="erreurNom" style="color:red;display:none">Même les fantômes ont un nom !</p>'
           shtml += '</div>'
 
+
           let oBouton = {
-            'Allons-y': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()},
+            'Eteindre les lumières': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()},
+            let nom = $('#nomJoueur').val().trim()
+
+              if (nom === '') {
+                $('#erreurNom').show()
+                return
           }
 
           let oOption = {
@@ -427,6 +468,12 @@
             title: 'HORRESCAPE',
             show: {effect: 'blind'},
             width: 500
+          }
+              nomJoueur = nom
+              Fchrono() // le compte à rebours démarre
+              Fcarnet() // le carnet d'indices apparaît
+              Faller(Fscene1)
+            },
           }
 
           $(shtml).dialog(oOption)
