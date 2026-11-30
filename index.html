@@ -12,95 +12,27 @@
 
   <!-- adapter le thème choisir :  -->
   <link rel="stylesheet" href="https://unpkg.com/jquery-ui/dist/themes/ui-darkness/jquery-ui.min.css">
+  <link rel="preload" href="sonDeFondBIS.mp3" as="audio" type="audio/mpeg" fetchpriority="high">
+  <link rel="preload" href="jeuvideo1.jpg" as="image" type="image/jpeg" fetchpriority="high">
 
   <!-- ajouter balise de style -->
   <link rel="stylesheet" href="style.css">
-  <link rel="preload" href="sonDeFondBIS.mp3" as="audio" type="audio/mpeg" fetchpriority="high">
-  <link rel="preload" href="jeuvideo1.jpg" as="image" type="image/jpeg" fetchpriority="high">
-  
-    <!-- Style du chrono, de l'écran noir, de la voix off, du carnet :  -->
-  <style>
-    #chrono { position:fixed; top:10px; right:20px; z-index:100001; font-family:'Courier New',monospace;
-              font-size:32px; font-weight:bold; color:#FFF; background:rgba(0,0,0,.7);
-              padding:5px 15px; border:2px solid #FFF; border-radius:8px; display:none; pointer-events:none; }
-    #chrono.danger { color:#FF3333; border-color:#FF3333; animation:clignote 1s infinite; }
-    #chrono.critique { animation:clignote .4s infinite, tremble .2s infinite; }
-    @keyframes clignote { 50% { opacity:.4 } }
-    @keyframes tremble { 0%{transform:translate(0,0)} 25%{transform:translate(-3px,2px)}
-                         50%{transform:translate(3px,-2px)} 75%{transform:translate(-2px,-3px)} 100%{transform:translate(0,0)} }
-    #noir { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#000; z-index:100000; }
-    #voix { display:none; position:fixed; bottom:30px; left:50%; transform:translateX(-50%); z-index:100001;
-            max-width:70%; color:#FF4D4D; font-style:italic; font-size:20px; text-align:center;
-            background:rgba(0,0,0,.7); padding:10px 20px; border-radius:6px; pointer-events:none; }
-    #miniTimer { display:none; position:fixed; bottom:0; left:0; height:12px; width:100%; background:#C00;
-                 z-index:100001; pointer-events:none; }
-    #idBTzik { position:fixed; top:10px; left:20px; z-index:100001; }
-    .flottant { position:fixed; top:70px; right:30px; z-index:100002; font-size:28px; font-weight:bold; pointer-events:none; }
-  </style>
 
 </head>
 
 <body>
-  
-  <div id="chrono"></div>
-  <div id="noir"></div>
-  <div id="voix"></div>
-  <div id="miniTimer"></div>
 
   <script>
+    
     $(document).ready(
       function () {
 
-        let codevalide = "absent"
-        let tempsRestant = 600 // 10 minutes    
-        let iChrono = null // chrono global
-        let iMini = null // mini-timer des scènes dangereuses
+        let codevalide = "absent"   
         let iType = null // texte lettre par lettre
-        let enTransition = false // évite les doubles clics pendant un fondu
         let nomJoueur = 'spectateur'
 
-  // Formater le temps en MM:SS
-      let FtempsTexte = function () {
-        let m = Math.floor(Math.max(0, tempsRestant) / 60);
-        let s = Math.max(0, tempsRestant) % 60;
-        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-      };
-
-      // Lancer le compte à rebours 
-      let Fchrono = function () {
-        clearInterval(iChrono);
-        $('#chrono').text(FtempsTexte()).show();
-
-        iChrono = setInterval(function () {
-          tempsRestant--;
-          $('#chrono').text(FtempsTexte());
-
-          if (tempsRestant <= 30) {
-            $('#chrono').addClass('danger critique');
-          } else if (tempsRestant <= 120) {
-            $('#chrono').addClass('danger').removeClass('critique');
-          }
-
-          if (tempsRestant <= 0) {
-            clearInterval(iChrono);
-            $('.ui-dialog-content').dialog('close').dialog('destroy').remove();
-            Fscene10();
-          }
-        }, 1000);
-      };
-
-      // Transition fondu noir entre scènes
-      let Faller = function (Pscene) {
-        if (enTransition) return;
-        enTransition = true;
-        $('#noir').fadeIn(200, function () {
-          Pscene();
-          $('#noir').fadeOut(200, function () {
-            enTransition = false;
-          });
-        });
-      };
-        
+         // écrire le JQuery ici
+        console.log('*** JQuery ' + $.fn.jquery + ' prêt ***')
         // Fplay
         let Fplay = function (Pfile) {
           $('#idFX').remove();
@@ -156,7 +88,6 @@
           // Jouer son splash.mp3
           Fplay('SCENE11.mp3')
 
-          let rang = tempsRestant > 300 ? 'Survivant légendaire 🏆' : (tempsRestant > 120 ? 'Rescapé 😅' : 'Sorti de justesse... vous avez eu chaud ! 🍿')
           let shtml = '<div>'
           shtml += '<p> Le code fonctionne ! Tu reussis à sortir du cinema.  Bravo !' +nomJoueur + '! </p>'
           shtml += '<p>Temps restant : <b>' + FtempsTexte() + '</b></p>'
