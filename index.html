@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html>
 
 <head>
-  <title>HORRESCAPE : La Dernière Séance</title>
+  <title>HORRESCAPE</title>
   <meta charset="utf-8" />
   <link rel="stylesheet" href="https://unpkg.com/bootstrap/dist/css/bootstrap.min.css">
 
@@ -20,76 +20,16 @@
 
   <style>
     body {
-      background-color: #070709;
-      color: #f1f1f1;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    .ui-dialog {
-      background: #121216 !important;
-      border: 1px solid #5c1111 !important;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.9), 0 0 12px rgba(255, 46, 46, 0.2) !important;
-      color: #f1f1f1 !important;
-    }
-
-    .ui-dialog-titlebar {
-      background: linear-gradient(90deg, #2a0808, #18181f) !important;
-      border: 0 !important;
-      border-bottom: 1px solid #5c1111 !important;
-      color: #ffdddd !important;
-    }
-
-    .ui-dialog-content {
-      background: #121216 !important;
-      color: #ececec !important;
-      line-height: 1.5;
-    }
-
-    .ui-dialog-buttonpane {
-      background: #0d0d11 !important;
-      border-top: 1px solid #2b2b36 !important;
-    }
-
-    .ui-dialog-buttonpane .ui-button {
-      background: #22222c !important;
-      color: #f5f5f5 !important;
-      border: 1px solid #444455 !important;
-      border-radius: 4px !important;
-      font-size: 13px !important;
-      padding: 6px 12px !important;
-    }
-
-    .ui-dialog-buttonpane .ui-button:hover:not(:disabled) {
-      background: #7a1414 !important;
-      border-color: #ff2e2e !important;
-      color: #ffffff !important;
-    }
 
     .scene-img {
       max-width: 100%;
       max-height: 230px;
       border-radius: 5px;
-      border: 1px solid #2a2a35;
-    }
-
-    .zone-actions {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .inventaire-box {
-      margin-top: 12px;
-      padding-top: 8px;
-      border-top: 1px solid #2c2c38;
-      font-size: 12px;
-      color: #ffd27d;
     }
 
     #hudChronoHorrescape {
       position: fixed;
-      top: 14px;
+      top: 14px; 
       right: 18px;
       z-index: 9999;
       background: rgba(14, 2, 2, 0.92);
@@ -101,8 +41,6 @@
       padding: 8px 14px;
       border-radius: 5px;
       display: none;
-      box-shadow: 0 0 16px rgba(255, 0, 0, 0.35);
-      transition: transform 0.2s ease, background 0.2s ease;
     }
 
     #idBTzik {
@@ -110,8 +48,8 @@
       top: 14px;
       left: 18px;
       z-index: 9999;
-      background: #1b1b24;
-      color: #eee;
+      background: #1B1B24;
+      color: #EEE;
       border: 1px solid #444;
       border-radius: 4px;
       padding: 6px 11px;
@@ -166,7 +104,8 @@
         }
         return '<div class="inventaire-box">Inventaire : <strong>' + inventaire.join(' • ') + '</strong></div>';
       };
-
+      
+        // écrire le JQuery ici
       console.log('*** JQuery ' + $.fn.jquery + ' prêt ***');
 
       // Écriture lettre par lettre
@@ -240,7 +179,7 @@
       }; // fin FplayZIK
 
       // DIALOGUES ROUGES (100% JS)
-      let styleDialogueRouge = 'color:#ff2e2e; font-weight:bold; font-style:italic; ' +
+      let styleDialogueRouge = 'color:#FF2E2E; font-weight:bold; font-style:italic; ' +
                               'margin-top:10px; margin-bottom:4px; text-shadow:0 0 8px rgba(255,0,0,0.4);';
 
       let FdialogueRouge = function (texte, idUnique = null) {
@@ -250,9 +189,7 @@
         return '<p style="' + styleDialogueRouge + '">' + texte + '</p>';
       };
 
-      // =====================================================================
       // CHRONO 10 MINUTES + PÉNALITÉS
-      // =====================================================================
       let tempsRestant = 600;
       let intervalChrono = null;
       let chronoActif = false;
@@ -330,10 +267,6 @@
           Fscene10();
         }
       };
-
-      // =====================================================================
-      // FINS (FIN 1, FIN 2, FIN 3, FIN 4)
-      // =====================================================================
 
       // FIN 1 : LA LIBERTÉ (Fscene11)
       let Fscene11 = function () {
@@ -459,11 +392,8 @@
         $(shtml).dialog(oOption);
       }; // fin FsceneFin4
 
-      // =====================================================================
-      // SCÈNES DU SCÉNARIO (SCÈNE 9 À SCÈNE 1)
-      // =====================================================================
-
-      // SCÈNE 9 : LA SORTIE (LE DIGICODE)
+      // SCÈNES 
+      // SCÈNE 9 : LA SORTIE (DIGICODE)
       let FsceneSortie9 = function () {
         Fstop();
         Fplay('SCENE11.mp3');
