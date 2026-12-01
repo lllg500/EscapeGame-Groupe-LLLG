@@ -447,20 +447,34 @@ let Fscene7 = function () {
         Fstop();
         FplayZIK();
 
+        // Démarre le chrono de 10 min s'il n'est pas encore lancé
+        if (!chronoActif) {
+          FdemarrerChrono(true);
+        }
+        
         let shtml = '<div>';
         shtml += '<p>Les portes claquent et sont maintenant verouillées. Tu es seul dans la salle. L\'écran s\'allume : 10 minutes pour sortir. Objectif : survivre et sortir. Portes bloquées, 10 minutes au compteur. Observe, récolte un maximum d\'informations et trouve un moyen pour vite t\'échapper !.</p>';
         shtml += '<hr/>';
         shtml += '<center><img src="HommeDevantMess.png"></center>';
+        shtml += FdialogueRouge('"Si je reste planté là, je n\'en sortirai jamais..."');
         shtml += '</div>';
-
+        
         let oBouton = {
           'ALLER DANS LE HALL': function () {
             $(this).on('dialogclose', Fscene3).dialog('close').dialog('destroy').remove();
-          },
+          FfonduNoir(function () {
+        $fenetre.dialog('destroy').remove();
+        Fscene3();
+      });
+    },
           'REGARDER SOUS LES SIEGES': function () {
             $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove();
-          }
-        };
+            FfonduNoir(function () {
+        $fenetre.dialog('destroy').remove();
+        Fscene2();
+          });
+        }
+      };
 
         let oOption = {
           buttons: oBouton,
