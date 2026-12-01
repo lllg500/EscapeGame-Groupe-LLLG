@@ -88,30 +88,6 @@
       let FdialogueRouge = function (texte) {
         return '<p style="' + styleDialogueRouge + '">' + texte + '</p>';
       };
-
-      // TRANSITION FONDU AU NOIR (100% JS)
-      if ($('#voileNoirHorrescape').length === 0) {
-        $('body').append(
-          '<div id="voileNoirHorrescape" style="' +
-            'position:fixed; inset:0; background:#000; opacity:0; ' +
-            'pointer-events:none; z-index:99999; transition:opacity 0.45s ease;' +
-          '"></div>'
-        );
-      }
-
-      let FfonduNoir = function (actionApresNoir, dureeNoir = 450) {
-        let $voile = $('#voileNoirHorrescape');
-        $voile.css({ opacity: 1, 'pointer-events': 'auto' });
-
-        setTimeout(function () {
-          if (typeof actionApresNoir === 'function') {
-            actionApresNoir();
-          }
-          setTimeout(function () {
-            $voile.css({ opacity: 0, 'pointer-events': 'none' });
-          }, 200);
-        }, dureeNoir);
-      }; // fin FfonduNoir
       
       // Fscene11
       let Fscene11 = function () {
