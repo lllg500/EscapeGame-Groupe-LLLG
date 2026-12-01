@@ -433,17 +433,10 @@ let Fscene7 = function () {
         let oBouton = {
           'ALLER DANS LE HALL': function () {
             $(this).on('dialogclose', Fscene3).dialog('close').dialog('destroy').remove();
-          FfonduNoir(function () {
-        $fenetre.dialog('destroy').remove();
-        Fscene3();
       });
     },
           'REGARDER SOUS LES SIEGES': function () {
             $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove();
-            FfonduNoir(function () {
-        $fenetre.dialog('destroy').remove();
-        Fscene2();
-          });
         }
       };
 
