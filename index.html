@@ -398,6 +398,13 @@ let Fscene7 = function () {
         shtml += '<p>Tu trouves un ticket caché sous un siège. Un chiffre est inscrit au dos : 1. Tu entends des pas...</p>';
         shtml += '<hr/>';
         shtml += '<center><img src="SIEGES.jpeg"></center>';
+        shtml += '<div id="actionsScene2" style="margin-top:10px;">';
+        shtml += '<button type="button" id="btnDroite2" class="btn btn-secondary btn-sm" style="margin-right:6px;">Fouiller rangée droite</button>';
+        shtml += '<button type="button" id="btnGauche2" class="btn btn-secondary btn-sm" style="margin-right:6px;">Fouiller rangée gauche</button>';
+        shtml += '<button type="button" id="btnCacher2" class="btn btn-secondary btn-sm">Se cacher sous les sièges</button>';
+        shtml += '</div>';
+        shtml += '<div id="retourScene2" style="margin-top:8px;"></div>';
+        shtml += (typeof FafficheInventaire === 'function' ? FafficheInventaire() : '');
         shtml += '</div>';
 
         let oBouton = {
