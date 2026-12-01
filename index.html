@@ -934,9 +934,7 @@
         $(shtml).dialog(oOption);
       }; // fin de Fscene1
 
-      // =====================================================================
-      // DÉPART : L'ENTRÉE DANS LE PIÈGE
-      // =====================================================================
+      // FDÉPART : Intro + demande nom joueur
       let Fdepart = function () {
         Fstop();
         FstopZIK();
@@ -945,13 +943,13 @@
         FreinitialiserEtat();
 
         let shtml = '<div>';
-        shtml += '<p><strong>Vendredi, 21h30 — Cinéma Horrescape : La Dernière Séance.</strong></p>';
+        shtml += '<p>Vendredi, 21h30 — Cinéma Horrescape : La Dernière Séance.</p>';
         shtml += '<hr/>';
-        shtml += '<p>Le film défile, étrange, comme si les personnages fixaient la salle. 23h48 : le générique tombe, les lumières se rallument. Plus de réseau, portes verrouillées, et l\'écran géant s\'allume : <em>« Vous avez 10 minutes pour sortir. Bonne chance. »</em></p>';
+        shtml += '<p>La séance commence. Le film te semble étrange, tu as l\'impression que les personnages te regardent à travers l\'écran. 23h48, le générique commence. Les lumières se rallument : tu es seul, sans réseau, et les portes sont verrouillées. Soudain l\'écran géant se rallume. Un message apparaît : Merci d\'avoir assisté à cette séance. Pour quitter le cinéma, vous devrez terminer le jeu. Vous avez 10 minutes. Bonne chance. Un compte à rebours apparaît. Tu comprends vite que le cinéma ne te laissera pas sortir aussi facilement.</p>';
         shtml += '<hr/>';
         shtml += '<p>Comment t\'appelles-tu, spectateur ?</p>';
-        shtml += '<input type="text" id="nomJoueur" placeholder="Ton nom..." maxlength="20" style="width:80%;text-align:center;color:#000;">';
-        shtml += '<p id="erreurNom" style="color:red;display:none;margin-top:6px;">Même les fantômes ont un nom !</p>';
+        shtml += '<input type="text" id="nomJoueur" placeholder="Ton nom..." maxlength="20" style="width:80%;text-align:center">';
+        shtml += '<p id="erreurNom" style="color:red;display:none">Même les films ont un titre !</p>';
         shtml += '</div>';
 
         let oBouton = {
