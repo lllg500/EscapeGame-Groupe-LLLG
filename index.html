@@ -41,7 +41,62 @@
         let aCleCouloir = false
         let aPassSalarie = false
         let badgeOK = false
+        
+        
+        // Fplay
+        let Fplay = function (Pfile) {
+          Fstop()
+          let oAudio = $('<audio autoplay id="idFX"> <source src="' + Pfile + '"></audio>')
+          $('body').append(oAudio)
+        } //fin Fplay
+    
+     // Fstop
+        let Fstop = function () {
+          $('#idFX').remove()
+        } //fin Fstop
 
+       // FstopZIK 
+        let FstopZIK = function () {
+          $('#idBTzik').remove()
+          $('#idZIK').remove()
+        } //fin FstopZIK
+
+  // FcontinueZIK 
+        let FcontinueZIK = function () {
+          let oAudio = $('#idZIK')
+          let jsAudio = oAudio[0]
+          if (jsAudio) jsAudio.play()
+          $('#idBTzik').remove()
+          let oBT = $('<button id="idBTzik">Pause</button>')
+          $('body').append(oBT)
+          oBT.on('click', FpauseZIK)
+        } //fin FcontinueZIK
+
+        // FpauseZIK 
+        let FpauseZIK = function () {
+          let oAudio = $('#idZIK')
+          let jsAudio = oAudio[0]
+          if (jsAudio) jsAudio.pause()
+          $('#idBTzik').remove()
+          let oBT = $('<button id="idBTzik">Continue</button>')
+          $('body').append(oBT)
+          oBT.on('click', FcontinueZIK)
+        } //fin FpauseZIK
+
+        // FplayZIK 
+        let FplayZIK = function () {
+          if ($('#idZIK').length > 0) return
+          let oAudio = $('<audio autoplay loop id="idZIK"><source src="sonDeFondBIS.mp3"></audio>')
+          $('body').append(oAudio)
+          $('#idBTzik').remove()
+          let oBT = $('<button id="idBTzik">Pause</button>')
+          $('body').append(oBT)
+          oBT.on('click', FpauseZIK)
+        } //fin FplayZIK
+
+
+
+        
         // Chrono 
         let tempsRestant = 600 // (10 minutes)
         let timerChrono = null
@@ -88,57 +143,6 @@
             $('#idInventaire').text('Inventaire : ' + (inventaire.length ? inventaire.join(' - ') : 'vide'))
           }
         }
-
-        // Fstop
-        let Fstop = function () {
-          $('#idFX').remove()
-        } //fin Fstop
-
-        // Fplay
-        let Fplay = function (Pfile) {
-          Fstop()
-          let oAudio = $('<audio autoplay id="idFX"> <source src="' + Pfile + '"></audio>')
-          $('body').append(oAudio)
-        } //fin Fplay
-
-        // FplayZIK 
-        let FplayZIK = function () {
-          if ($('#idZIK').length > 0) return
-          let oAudio = $('<audio autoplay loop id="idZIK"><source src="sonDeFondBIS.mp3"></audio>')
-          $('body').append(oAudio)
-          $('#idBTzik').remove()
-          let oBT = $('<button id="idBTzik">Pause</button>')
-          $('body').append(oBT)
-          oBT.on('click', FpauseZIK)
-        } //fin FplayZIK
-
-        // FpauseZIK 
-        let FpauseZIK = function () {
-          let oAudio = $('#idZIK')
-          let jsAudio = oAudio[0]
-          if (jsAudio) jsAudio.pause()
-          $('#idBTzik').remove()
-          let oBT = $('<button id="idBTzik">Continue</button>')
-          $('body').append(oBT)
-          oBT.on('click', FcontinueZIK)
-        } //fin FpauseZIK
-
-        // FcontinueZIK 
-        let FcontinueZIK = function () {
-          let oAudio = $('#idZIK')
-          let jsAudio = oAudio[0]
-          if (jsAudio) jsAudio.play()
-          $('#idBTzik').remove()
-          let oBT = $('<button id="idBTzik">Pause</button>')
-          $('body').append(oBT)
-          oBT.on('click', FpauseZIK)
-        } //fin FcontinueZIK
-
-        // FstopZIK 
-        let FstopZIK = function () {
-          $('#idBTzik').remove()
-          $('#idZIK').remove()
-        } //fin FstopZIK
 
         let FdialogueRouge = function (txt) {
           return '<p style="color:#ff2e2e; font-weight:bold; font-style:italic;">' + txt + '</p>'
