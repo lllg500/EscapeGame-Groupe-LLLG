@@ -413,7 +413,7 @@
           shtml += '</div>'
 
             let oBouton = {
-            'Sortir de la cachette': function () {
+            'Sortir de la cachette': function () { $(this).on('dialogclose', FsceneFin4).dialog('close').dialog('destroy').remove() }
               clearTimeout(timerVideo7)
               Fstop()
               $(this).dialog('close').dialog('destroy').remove()
