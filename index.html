@@ -41,7 +41,11 @@
         let aCleCouloir = false
         let aPassSalarie = false
         let badgeOK = false
-        
+
+         // Fstop
+        let Fstop = function () {
+          $('#idFX').remove()
+        } //fin Fstop
         
         // Fplay
         let Fplay = function (Pfile) {
@@ -49,39 +53,6 @@
           let oAudio = $('<audio autoplay id="idFX"> <source src="' + Pfile + '"></audio>')
           $('body').append(oAudio)
         } //fin Fplay
-    
-     // Fstop
-        let Fstop = function () {
-          $('#idFX').remove()
-        } //fin Fstop
-
-       // FstopZIK 
-        let FstopZIK = function () {
-          $('#idBTzik').remove()
-          $('#idZIK').remove()
-        } //fin FstopZIK
-
-  // FcontinueZIK 
-        let FcontinueZIK = function () {
-          let oAudio = $('#idZIK')
-          let jsAudio = oAudio[0]
-          if (jsAudio) jsAudio.play()
-          $('#idBTzik').remove()
-          let oBT = $('<button id="idBTzik">Pause</button>')
-          $('body').append(oBT)
-          oBT.on('click', FpauseZIK)
-        } //fin FcontinueZIK
-
-        // FpauseZIK 
-        let FpauseZIK = function () {
-          let oAudio = $('#idZIK')
-          let jsAudio = oAudio[0]
-          if (jsAudio) jsAudio.pause()
-          $('#idBTzik').remove()
-          let oBT = $('<button id="idBTzik">Continue</button>')
-          $('body').append(oBT)
-          oBT.on('click', FcontinueZIK)
-        } //fin FpauseZIK
 
         // FplayZIK 
         let FplayZIK = function () {
@@ -94,8 +65,33 @@
           oBT.on('click', FpauseZIK)
         } //fin FplayZIK
 
+        // FpauseZIK 
+        let FpauseZIK = function () {
+          let oAudio = $('#idZIK')
+          let jsAudio = oAudio[0]
+          if (jsAudio) jsAudio.pause()
+          $('#idBTzik').remove()
+          let oBT = $('<button id="idBTzik">Continue</button>')
+          $('body').append(oBT)
+          oBT.on('click', FcontinueZIK)
+        } //fin FpauseZIK
+        
+        // FcontinueZIK 
+        let FcontinueZIK = function () {
+          let oAudio = $('#idZIK')
+          let jsAudio = oAudio[0]
+          if (jsAudio) jsAudio.play()
+          $('#idBTzik').remove()
+          let oBT = $('<button id="idBTzik">Pause</button>')
+          $('body').append(oBT)
+          oBT.on('click', FpauseZIK)
+        } //fin FcontinueZIK
 
-
+        // FstopZIK 
+        let FstopZIK = function () {
+          $('#idBTzik').remove()
+          $('#idZIK').remove()
+        } //fin FstopZIK
         
         // Chrono 
         let tempsRestant = 600 // (10 minutes)
@@ -251,7 +247,7 @@
               FperdreTemps(30)
               $('#retour2').html(FdialogueRouge('"Rien d\'utile ici... juste un bruit qui fait sursauter ! (-30s)"'))
             },
-            'Se cacher sous les sièges': function () {
+            'Se cacher': function () {
               FperdreTemps(45)
               $('#retour2').html(FdialogueRouge('"Trop de bruit... j\'espère qu\'il n\'a pas trop entendu !" (-45s)'))
             },
@@ -312,7 +308,7 @@
             'Allumer le projecteur': function () {
               aProjecteur3 = true
               FajouterObjet('Projection (3)')
-              $('#retour4').html('<p style="color:#ffd27d;">Le projecteur s\'allume et diffuse sur le mur un message contenant le chiffre 3.</p>')
+              $('#retour4').html('<p style="color:#FFD27D;">Le projecteur s\'allume et diffuse sur le mur un message contenant le chiffre 3.</p>')
             },
             'Manipuler brusquement': function () {
               FperdreTemps(20)
@@ -417,27 +413,30 @@
           shtml += '<p id="msgAttente7">Attends la fin de la séquence (15 secondes)...</p>'
           shtml += '</div>'
 
-          let $dial = $(shtml).dialog({
-            title: 'Scène 7 - Le couloir',
-            show: {effect: 'blind'},
+            let oBouton = {
+            'Sortir de la cachette': function () {
+              clearTimeout(timerVideo7)
+              Fstop()
+              $(this).dialog('close').dialog('destroy').remove()
+              },
+             'Rester caché et ouvrir la porte de derrière': function () {
+              clearTimeout(timerVideo7)
+              Fstop()
+              $(this).on('dialogclose', Fscene8).dialog('close').dialog('destroy').remove()
+              }
+            }
+          let oOption = {
+            buttons: oBouton,
+            title: 'Scène 7 : Le couloir',
+            show: { effect: 'blind' },
             width: 600,
             closeOnEscape: false,
             open: function () {
               $(this).parent().find('.ui-dialog-titlebar-close').hide()
-            },
-            buttons: {
-              'Sortir de la cachette': function () {
-                clearTimeout(timerVideo7)
-                Fstop()
-                $(this).dialog('close').dialog('destroy').remove()
-                'Rester caché et ouvrir la porte de derrière': function () {
-                clearTimeout(timerVideo7)
-                Fstop()
-                $(this).on('dialogclose', Fscene8).dialog('close').dialog('destroy').remove()
-              }
             }
-          })
-
+          }
+          let $dial = $(shtml).dialog(oOption)
+          
           let $btn = $dial.parent().find('.ui-dialog-buttonpane button')
           $btn.prop('disabled', true).css('opacity', 0.4)
 
@@ -463,9 +462,9 @@
             'Fouiller derrière les cartons': function () {
               aPassSalarie = true
               FajouterObjet('Pass salarié')
-              $('#retour8').html('<p style="color:#ffd27d;">Tu trouves un pass salarié pour déverrouiller le lecteur à la sortie sans déclencher l\'alarme.</p>')
+              $('#retour8').html('<p style="color:#FFD27D;">Tu trouves un pass salarié pour déverrouiller le lecteur à la sortie sans déclencher l\'alarme.</p>')
             },
-            'Bouger les cartons vite': function () {
+            'Bouger vite les cartons': function () {
               FperdreTemps(20)
               $('#retour8').html(FdialogueRouge('"Un carton a glissé... s\'il entend ça, je suis fichu." (-20s)'))
             },
@@ -499,10 +498,12 @@
           shtml += '<center><img src="lasortie.jpeg" style="max-width:100%; max-height:220px;"></center>'
           shtml += '</div>'
 
-          let $dial = $(shtml).dialog({
-            buttons: {
-              'Retourner dans la réserve': function () { $(this).on('dialogclose', Fscene8).dialog('close').dialog('destroy').remove() }
-            },
+          let oBouton = {
+          'Retourner dans la réserve': function () { $(this).on('dialogclose', Fscene8).dialog('close').dialog('destroy').remove() }
+          }
+
+           let oOption = {
+            buttons: oBouton,
             title: 'Scène 9 - La sortie',
             show: {effect: 'blind'},
             width: 600,
@@ -514,7 +515,7 @@
                   return
                 }
                 badgeOK = true
-                $('#retourSortie').html('<p style="color:#ffd27d;">Pass salarié utilisé : lecteur déverrouillé.</p>')
+                $('#retourSortie').html('<p style="color:#FFD27D;">Pass salarié utilisé : lecteur déverrouillé.</p>')
               })
 
               $('#btnValiderCode').on('click', function () {
@@ -533,9 +534,10 @@
                 }
               })
             }
-          })
-        } // fin FsceneSortie
-
+          }
+          $(shtml).dialog(oOption)
+          } // fin FsceneSortie
+       
         // FIN 2 : Échec - Alarme (Fscene9)
         let Fscene9 = function () {
           Fstop()
@@ -561,7 +563,7 @@
           }
 
           $(shtml).dialog(oOption)
-        } // fin Fscene9
+        } // fin 2 - Fscene9
 
         // FIN 3 : Temps écoulé (Fscene10)
         let Fscene10 = function () {
@@ -588,7 +590,7 @@
           }
 
           $(shtml).dialog(oOption)
-        } // fin Fscene10
+        } // fin 3 - Fscene10
 
         // FIN 4 : Attrapé par le monstre (FsceneFin4)
         let FsceneFin4 = function () {
