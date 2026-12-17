@@ -406,36 +406,6 @@
         // Fscene7 : Le couloir (poursuite)
         let timerVideo7 = null
 
-        let Fscene7Choix = function () {
-          let shtml = '<div>'
-          shtml += '<p>La poursuite continue dans le couloir sombre. Que fais-tu ?</p>'
-          shtml += FdialogueRouge('"Il faut (reprend son souffle) IMPERATIVEMENT (reprend son souffle) que je parte d\'ici"')
-          shtml += '<hr/>'
-          shtml += '<center><img src="lasortie.jpeg" style="max-width:100%; max-height:220px;"></center>'
-          shtml += '</div>'
-
-          let oBouton = {
-            'Sortir de la cachette': function () {
-              $(this).on('dialogclose', FsceneFin4).dialog('close').dialog('destroy').remove()
-            },
-            'Rester cacher et ouvrir la porte de derrière': function () {
-              $(this).on('dialogclose', Fscene8).dialog('close').dialog('destroy').remove()
-            }
-          }
-
-          let oOption = {
-            buttons: oBouton,
-            title: 'Scène 7 - Le couloir',
-            width: 600,
-            closeOnEscape: false,
-            open: function () {
-              $(this).parent().find('.ui-dialog-titlebar-close').hide()
-            }
-          }
-
-          $(shtml).dialog(oOption)
-        } // fin Fscene7Choix
-
         let Fscene7 = function () {
           Fstop()
           Fplay('SCENE7.mp3')
@@ -448,7 +418,7 @@
           shtml += '</div>'
 
           let $dial = $(shtml).dialog({
-            title: 'Scène 7 - Le couloir (Poursuite)',
+            title: 'Scène 7 - Le couloir',
             show: {effect: 'blind'},
             width: 600,
             closeOnEscape: false,
@@ -456,11 +426,14 @@
               $(this).parent().find('.ui-dialog-titlebar-close').hide()
             },
             buttons: {
-              'Réagir': function () {
+              'Sortir de la cachette': function () {
                 clearTimeout(timerVideo7)
                 Fstop()
                 $(this).dialog('close').dialog('destroy').remove()
-                Fscene7Choix()
+                'Rester caché et ouvrir la porte de derrière': function () {
+                clearTimeout(timerVideo7)
+                Fstop()
+                $(this).on('dialogclose', Fscene8).dialog('close').dialog('destroy').remove()
               }
             }
           })
