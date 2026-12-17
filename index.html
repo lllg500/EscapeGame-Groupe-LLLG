@@ -413,16 +413,16 @@
           shtml += '</div>'
 
             let oBouton = {
-            'Sortir de la cachette': function () { $(this).on('dialogclose', FsceneFin4).dialog('close').dialog('destroy').remove() }
+            'Sortir de la cachette': function () {
               clearTimeout(timerVideo7)
               Fstop()
-              $(this).dialog('close').dialog('destroy').remove()
+              $(this).on('dialogclose', FsceneFin4).dialog('close').dialog('destroy').remove()
               },
              'Rester caché et ouvrir la porte de derrière': function () {
               clearTimeout(timerVideo7)
               Fstop()
-              $(this).dialog('close').dialog('destroy').remove()
-              }
+              $(this).on('dialogclose', Fscene8).dialog('close').dialog('destroy').remove()
+    }              }
             }
           let oOption = {
             buttons: oBouton,
