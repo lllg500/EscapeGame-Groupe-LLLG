@@ -241,6 +241,7 @@
             'Rangée gauche': function () {
               aTicket1 = true
               FajouterObjet('Ticket (1)')
+              Fplay('ticket.mp3') // trouver son ticket 
               $('#retour2').html('<p style="color:#ffd27d;">Tu trouves un vieux ticket froissé portant le chiffre 1.</p>')
             },
             'Rangée droite': function () {
@@ -308,10 +309,12 @@
             'Allumer le projecteur': function () {
               aProjecteur3 = true
               FajouterObjet('Projection (3)')
+              Fplay('ticket.mp3') // son de projecteur qui s'allume 
               $('#retour4').html('<p style="color:#FFD27D;">Le projecteur s\'allume et diffuse sur le mur un message contenant le chiffre 3.</p>')
             },
             'Manipuler brusquement': function () {
               FperdreTemps(20)
+              Fplay('ticket.mp3') // son tout cassé
               $('#retour4').html(FdialogueRouge('"Le projecteur grince... j\'ai cru voir une ombre passer derrière la vitre !" (-20s)'))
             },
             'Aller vers le téléphone': function () { $(this).on('dialogclose', Fscene5).dialog('close').dialog('destroy').remove() },
@@ -371,11 +374,13 @@
             'Compter les boîtes (6)': function () {
               aBoites6 = true
               FajouterObjet('Boîtes (6)')
+              Fplay('ticket.mp3') // son compter
               $('#retour6').html('<p style="color:#ffd27d;">Tu comptes les boîtes au sol : il y en a 6.</p>')
             },
             'Fouiller arrière-caisse': function () {
               aCleCouloir = true
               FajouterObjet('Clé du couloir')
+              Fplay('ticket.mp3') // son trouvaille clé !
               $('#retour6').html('<p style="color:#ffd27d;">Tu trouves la clé pour ouvrir la porte vers le couloir.</p>')
             },
             'Partir vers le couloir': function () {
@@ -416,11 +421,13 @@
             'Sortir de la cachette': function () {
               clearTimeout(timerVideo7)
               Fstop()
+              Fplay('ticket.mp3') // cri 
               $(this).on('dialogclose', FsceneFin4).dialog('close').dialog('destroy').remove()
               },
              'Rester caché et ouvrir la porte de derrière': function () {
               clearTimeout(timerVideo7)
               Fstop()
+              Fplay('ticket.mp3') // essouflement/battements de coeur 
               $(this).on('dialogclose', Fscene8).dialog('close').dialog('destroy').remove()
               }
             }
@@ -461,10 +468,12 @@
             'Fouiller derrière les cartons': function () {
               aPassSalarie = true
               FajouterObjet('Pass salarié')
+              Fplay('ticket.mp3') // fouille cartons
               $('#retour8').html('<p style="color:#FFD27D;">Tu trouves un pass salarié pour déverrouiller le lecteur à la sortie sans déclencher l\'alarme.</p>')
             },
             'Bouger vite les cartons': function () {
               FperdreTemps(20)
+              Fplay('ticket.mp3') // bruit de cartons qui tombent
               $('#retour8').html(FdialogueRouge('"Un carton a glissé... s\'il entend ça, je suis fichu." (-20s)'))
             },
             'Sortir de la salle': function () { $(this).on('dialogclose', FsceneSortie).dialog('close').dialog('destroy').remove() },
@@ -510,6 +519,7 @@
               $('#btnBadge').on('click', function () {
                 if (!aPassSalarie) {
                   FperdreTemps(15)
+                  Fplay('ticket.mp3') // bruit wrong
                   $('#retourSortie').html(FdialogueRouge('"Tu n\'as pas le pass salarié ! (-15s)"'))
                   return
                 }
@@ -520,12 +530,14 @@
               $('#btnValiderCode').on('click', function () {
                 if (!badgeOK) {
                   FperdreTemps(20)
+                  Fplay('ticket.mp3') // même bruit wrong
                   $('#retourSortie').html(FdialogueRouge('"Passe d\'abord le pass salarié avant de taper le code ! (-20s)"'))
                   return
                 }
                 let code = $('#idCode631').val().trim()
                 if (code === '631') {
                   $dial.dialog('close').dialog('destroy').remove()
+                  Fplay('ticket.mp3') // bruit reussite ! 
                   Fscene11()
                 } else {
                   FperdreTemps(25)
@@ -541,7 +553,7 @@
         let Fscene9 = function () {
           Fstop()
           clearInterval(timerChrono)
-          Fplay('SCENE9.mp3')
+          Fplay('SCENE9.mp3') // son alarme 
 
           let shtml = '<div>'
           shtml += '<p>Tu forces la porte bloquée du hall. L\'alarme se déclenche et les issues restent fermées.</p>'
