@@ -312,6 +312,7 @@
               FajouterObjet('Projection (3)')
               Fplay('ticket.mp3') // son de projecteur qui s'allume 
               $('#retour4').html('<p style="color:#FFD27D;">Le projecteur s\'allume et diffuse sur le mur un message contenant le chiffre 3.</p>')
+              $('#retour2').append('<img src="projecteur3.jpeg" style="max-width:100%; max-height:140px; margin-top:6px;">')
             },
             'Manipuler brusquement': function () {
               FperdreTemps(20)
@@ -382,7 +383,8 @@
               aCleCouloir = true
               FajouterObjet('Clé du couloir')
               Fplay('ticket.mp3') // son trouvaille clé !
-              $('#retour6').html('<p style="color:#ffd27d;">Tu trouves la clé pour ouvrir la porte vers le couloir.</p>')
+              $('#retour6').html('<p style="color:#FFD27D;">Tu trouves la clé pour ouvrir la porte vers le couloir.</p>')
+              $('#retour2').append('<img src="clé.jpeg" style="max-width:100%; max-height:140px; margin-top:6px;">')
             },
             'Partir vers le couloir': function () {
               if (!aCleCouloir) {
@@ -469,8 +471,9 @@
             'Fouiller derrière les cartons': function () {
               aPassSalarie = true
               FajouterObjet('Pass salarié')
-              Fplay('ticket.mp3') // fouille cartons
+              Fplay('ticket.mp3') // bruit trouvaille pass
               $('#retour8').html('<p style="color:#FFD27D;">Tu trouves un pass salarié pour déverrouiller le lecteur à la sortie sans déclencher l\'alarme.</p>')
+              $('#retour2').append('<img src="pass.jpeg" style="max-width:100%; max-height:140px; margin-top:6px;">')
             },
             'Bouger vite les cartons': function () {
               FperdreTemps(20)
