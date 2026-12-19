@@ -10,541 +10,662 @@
   <script src="https://unpkg.com/jquery/dist/jquery.min.js"></script>
   <script src="https://unpkg.com/jquery-ui/dist/jquery-ui.min.js"></script>
 
-  <!-- adapter le thème choisir : -->
+  <!-- adapter le thème choisir :  -->
   <link rel="stylesheet" href="https://unpkg.com/jquery-ui/dist/themes/ui-darkness/jquery-ui.min.css">
 
-  <!-- preload music et image de fond-->
+   <!-- preload music et image de fond-->
   <link rel="preload" href="sonDeFondBIS.mp3" as="audio" type="audio/mpeg" fetchpriority="high">
   <link rel="preload" href="jeuvideo1.jpg" as="image" type="image/jpeg" fetchpriority="high">
 
   <!-- ajouter balise de style -->
   <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
   <script>
-    $(document).ready(function () {
-      console.log('** JQuery ' + $.fn.jquery + ' prêt **')
 
-      let nomJoueur = ''
-      let score = 0
-      let inventaire = []
-      let aCleCouloir = false
-      let aPassSalarie = false
-      let timerChrono = null
+    $(document).ready(
+      function () {
+        
+        // écrire le JQuery ici
+        console.log('** JQuery ' + $.fn.jquery + ' prêt **')
 
-      // Fstop
-      let Fstop = function () {
-        $('#idFX').remove()
-      } // fin Fstop
+        // Variables du joueur et de la partie
+        let nomJoueur = ''
+        let inventaire = []
+        let aTicket1 = false
+        let aProjecteur3 = false
+        let aBoites6 = false
+        let aCleCouloir = false
+        let aPassSalarie = false
+        let badgeOK = false
 
-      // Fplay
-      let Fplay = function (Pfile) {
-        Fstop()
-        let oAudio = $('<audio autoplay id="idFX"><source src="' + Pfile + '"></audio>')
-        $('body').append(oAudio)
-      } // fin Fplay
+         // Fstop
+        let Fstop = function () {
+          $('#idFX').remove()
+        } //fin Fstop
+        
+        // Fplay
+        let Fplay = function (Pfile) {
+          Fstop()
+          let oAudio = $('<audio autoplay id="idFX"> <source src="' + Pfile + '"></audio>')
+          $('body').append(oAudio)
+        } //fin Fplay
 
-      // FplayZIK
-      let FplayZIK = function () {
-        if ($('#idZIK').length > 0) return
-        let oAudio = $('<audio autoplay loop id="idZIK"><source src="sonDeFondBIS.mp3"></audio>')
-        $('body').append(oAudio)
-        $('#idBTzik').remove()
-        let oBT = $('<button id="idBTzik">Pause</button>')
-        $('body').append(oBT)
-        oBT.on('click', FpauseZIK)
-      } // fin FplayZIK
+        // FplayZIK 
+        let FplayZIK = function () {
+          if ($('#idZIK').length > 0) return
+          let oAudio = $('<audio autoplay loop id="idZIK"><source src="sonDeFondBIS.mp3"></audio>')
+          $('body').append(oAudio)
+          $('#idBTzik').remove()
+          let oBT = $('<button id="idBTzik">Pause</button>')
+          $('body').append(oBT)
+          oBT.on('click', FpauseZIK)
+        } //fin FplayZIK
 
-      // FpauseZIK
-      let FpauseZIK = function () {
-        let oAudio = $('#idZIK')
-        let jsAudio = oAudio[0]
-        if (jsAudio) jsAudio.pause()
-        $('#idBTzik').remove()
-        let oBT = $('<button id="idBTzik">Continue</button>')
-        $('body').append(oBT)
-        oBT.on('click', FcontinueZIK)
-      } // fin FpauseZIK
+        // FpauseZIK 
+        let FpauseZIK = function () {
+          let oAudio = $('#idZIK')
+          let jsAudio = oAudio[0]
+          if (jsAudio) jsAudio.pause()
+          $('#idBTzik').remove()
+          let oBT = $('<button id="idBTzik">Continue</button>')
+          $('body').append(oBT)
+          oBT.on('click', FcontinueZIK)
+        } //fin FpauseZIK
+        
+        // FcontinueZIK 
+        let FcontinueZIK = function () {
+          let oAudio = $('#idZIK')
+          let jsAudio = oAudio[0]
+          if (jsAudio) jsAudio.play()
+          $('#idBTzik').remove()
+          let oBT = $('<button id="idBTzik">Pause</button>')
+          $('body').append(oBT)
+          oBT.on('click', FpauseZIK)
+        } //fin FcontinueZIK
 
-      // FcontinueZIK
-      let FcontinueZIK = function () {
-        let oAudio = $('#idZIK')
-        let jsAudio = oAudio[0]
-        if (jsAudio) jsAudio.play()
-        $('#idBTzik').remove()
-        let oBT = $('<button id="idBTzik">Pause</button>')
-        $('body').append(oBT)
-        oBT.on('click', FpauseZIK)
-      } // fin FcontinueZIK
+        // FstopZIK 
+        let FstopZIK = function () {
+          $('#idBTzik').remove()
+          $('#idZIK').remove()
+        } //fin FstopZIK
+        
+        // Chrono 
+        let tempsRestant = 600 // (10 minutes)
+        let timerChrono = null
 
-      // FstopZIK
-      let FstopZIK = function () {
-        $('#idBTzik').remove()
-        $('#idZIK').remove()
-      } // fin FstopZIK
-
-      let FmajInventaire = function () {
-        $('#idInventaire').remove()
-        let txt = inventaire.length ? inventaire.join(' - ') : 'vide'
-        $('body').append('<div id="idInventaire">Joueur : ' + nomJoueur + ' | Objets : ' + txt + '</div>')
-      }
-
-      let FajouterObjet = function (objet, pts) {
-        if (!inventaire.includes(objet)) {
-          inventaire.push(objet)
-          score += pts
+        let FmajChrono = function () {
+          let t = Math.max(0, tempsRestant)
+          let min = Math.floor(t / 60)
+          let sec = t % 60
+          let aff = (min < 10 ? '0' : '') + min + ':' + (sec < 10 ? '0' : '') + sec
+          $('#idChrono').text('Temps : ' + aff)
         }
-        FmajInventaire()
-      }
 
-      // Debut Fscene0
-      let Fscene0 = function () { // Début Fscene0
-        Fstop()
-        FstopZIK()
-        clearTimeout(timerChrono)
-        $('#idInventaire').remove()
-
-        nomJoueur = ''
-        score = 0
-        inventaire = []
-        aCleCouloir = false
-        aPassSalarie = false
-
-        let shtml = '<div>'
-        shtml += '<h3>HORRESCAPE : La Dernière Séance</h3>'
-        shtml += '<p>Vendredi 21h30, les portes se verrouillent après le générique. Tu as 10 minutes pour sortir.</p>'
-        shtml += '<hr/>'
-        shtml += '<center><img src="HommeDevantMess.png" width="220"></center>'
-        shtml += '<p>Nom du joueur : <input type="text" id="idNom"></p>'
-        shtml += '</div>'
-
-        let oBouton = {
-          'Départ': function () {
-            let val = $('#idNom').val().trim()
-            if (val === '') {
-              $('<div><p>Entre un nom pour commencer.</p></div>').dialog({ title: 'Attention' })
-              return
-            }
-            nomJoueur = val
-            score = 1
-            FmajInventaire()
-            $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()
-          },
-          'Auteurs': function () {
-            $('<div><p>Équipe HORRESCAPE - L1 MOD</p></div>').dialog({ title: 'Auteurs' })
-          },
-          'Fin': function () {
-            $(this).dialog('close').dialog('destroy').remove()
+        let FperdreTemps = function (sec) {
+          tempsRestant = Math.max(0, tempsRestant - sec)
+          FmajChrono()
+          if (tempsRestant <= 0) {
+            clearInterval(timerChrono)
+            $('.ui-dialog-content').dialog('destroy').remove()
+            Fscene10()
           }
         }
 
-        let oOption = {
-          buttons: oBouton,
-          title: 'Escape Game',
-          show: { effect: 'blind' },
-          width: 600
-        }
-
-        $(shtml).dialog(oOption)
-      } // fin Fscene0
-
-      // Debut Fscene1
-      let Fscene1 = function () { // Début Fscene1
-        Fstop()
-        score++
-
-        let shtml = '<div>'
-        shtml += '<h3>La salle de cinéma</h3>'
-        shtml += '<p>Les portes sont verrouillées. L\'écran affiche le compte à rebours.</p>'
-        shtml += '<hr/>'
-        shtml += '<center><img src="HommeDevantMess.png" width="220"></center>'
-        shtml += '</div>'
-
-        let oBouton = {
-          'Sièges': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() },
-          'Hall': function () { $(this).on('dialogclose', Fscene3).dialog('close').dialog('destroy').remove() },
-          'Recommencer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
-        }
-
-        let oOption = {
-          buttons: oBouton,
-          title: 'Scène 1',
-          show: { effect: 'blind' },
-          width: 600
-        }
-
-        $(shtml).dialog(oOption)
-      } // fin Fscene1
-
-      // Debut Fscene2
-      let Fscene2 = function () { // Début Fscene2
-        Fstop()
-        Fplay('SCENE2.mp3')
-        FplayZIK()
-        score++
-
-        let shtml = '<div>'
-        shtml += '<h3>Les sièges</h3>'
-        shtml += '<p>Des pas résonnent au fond de la salle. Tu peux fouiller ou changer de zone.</p>'
-        shtml += '<div id="retour2"></div>'
-        shtml += '<hr/>'
-        shtml += '<center><img src="SIEGES.jpeg" width="220"></center>'
-        shtml += '</div>'
-
-        let oBouton = {
-          'Rangée gauche': function () {
-            FajouterObjet('Ticket (1)', 10)
-            Fplay('clairon.mp3')
-            $('#retour2').html('<p>Ticket (1) trouvé.</p><img src="ticket1.jpeg" width="180">')
-          },
-          'Cabine': function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove() },
-          'Salle': function () { $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove() }
-        }
-
-        let oOption = {
-          buttons: oBouton,
-          title: 'Scène 2',
-          show: { effect: 'blind' },
-          width: 600
-        }
-
-        $(shtml).dialog(oOption)
-      } // fin Fscene2
-
-      // Debut Fscene3
-      let Fscene3 = function () { // Début Fscene3
-        Fstop()
-        Fplay('SCENE2.mp3')
-        score++
-
-        let shtml = '<div>'
-        shtml += '<h3>Le hall</h3>'
-        shtml += '<p>La porte principale est bloquée. Une porte mène à la cabine.</p>'
-        shtml += '<hr/>'
-        shtml += '<center><img src="lehall.jpeg" width="220"></center>'
-        shtml += '</div>'
-
-        let oBouton = {
-          'Cabine': function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove() },
-          'Forcer la porte': function () { $(this).on('dialogclose', Fscene9).dialog('close').dialog('destroy').remove() },
-          'Salle': function () { $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove() }
-        }
-
-        let oOption = {
-          buttons: oBouton,
-          title: 'Scène 3',
-          show: { effect: 'blind' },
-          width: 600
-        }
-
-        $(shtml).dialog(oOption)
-      } // fin Fscene3
-
-      // Debut Fscene4
-      let Fscene4 = function () { // Début Fscene4
-        Fstop()
-        Fplay('SCENE4.mp3')
-        score++
-
-        let shtml = '<div>'
-        shtml += '<h3>La cabine de projection</h3>'
-        shtml += '<p>Le projecteur est posé au centre. Un téléphone sonne plus loin.</p>'
-        shtml += '<div id="retour4"></div>'
-        shtml += '<hr/>'
-        shtml += '<center><img src="lacabine.jpeg" width="220"></center>'
-        shtml += '</div>'
-
-        let oBouton = {
-          'Projecteur': function () {
-            FajouterObjet('Projection (3)', 10)
-            $('#retour4').html('<p>Chiffre 3 visible.</p><img src="projecteur3.jpeg" width="180">')
-          },
-          'Téléphone': function () { $(this).on('dialogclose', Fscene5).dialog('close').dialog('destroy').remove() },
-          'Sièges': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() }
-        }
-
-        let oOption = {
-          buttons: oBouton,
-          title: 'Scène 4',
-          show: { effect: 'blind' },
-          width: 600
-        }
-
-        $(shtml).dialog(oOption)
-      } // fin Fscene4
-
-      // Debut Fscene5
-      let Fscene5 = function () { // Début Fscene5
-        Fstop()
-        Fplay('SCENE5.mp3')
-        score++
-
-        let shtml = '<div>'
-        shtml += '<h3>Le téléphone</h3>'
-        shtml += '<p>Un message conseille de ne pas forcer le hall et de chercher la clé à la confiserie.</p>'
-        shtml += '<hr/>'
-        shtml += '<center><img src="letelephone.jpeg" width="220"></center>'
-        shtml += '</div>'
-
-        let oBouton = {
-          'Confiserie': function () { $(this).on('dialogclose', Fscene6).dialog('close').dialog('destroy').remove() },
-          'Cabine': function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove() }
-        }
-
-        let oOption = {
-          buttons: oBouton,
-          title: 'Scène 5',
-          show: { effect: 'blind' },
-          width: 600
-        }
-
-        $(shtml).dialog(oOption)
-      } // fin Fscene5
-
-      // Debut Fscene6
-      let Fscene6 = function () { // Début Fscene6
-        Fstop()
-        Fplay('SCENE6.mp3')
-        score++
-
-        let shtml = '<div>'
-        shtml += '<h3>La confiserie</h3>'
-        shtml += '<p>Des boîtes de pop-corn sont alignées au sol. La clé du couloir est derrière la caisse.</p>'
-        shtml += '<div id="retour6"></div>'
-        shtml += '<hr/>'
-        shtml += '<center><img src="popcorn.jpeg" width="220"></center>'
-        shtml += '</div>'
-
-        let oBouton = {
-          'Compter': function () {
-            FajouterObjet('Boîtes (6)', 10)
-            $('#retour6').html('<p>6 boîtes comptées.</p>')
-          },
-          'Fouiller': function () {
-            aCleCouloir = true
-            FajouterObjet('Clé couloir', 15)
-            $('#retour6').html('<p>Clé trouvée.</p><img src="cle.jpeg" width="180">')
-          },
-          'Couloir': function () {
-            if (!aCleCouloir) {
-              $('#retour6').html('<p>Il faut d\'abord la clé du couloir.</p>')
-              return
+        let FlancerChrono = function () {
+          clearInterval(timerChrono)
+          $('#idChrono').remove()
+          $('body').append('<div id="idChrono">Temps : 10:00</div>')
+          FmajChrono()
+          timerChrono = setInterval(function () {
+            tempsRestant--
+            FmajChrono()
+            if (tempsRestant <= 0) {
+              clearInterval(timerChrono)
+              $('.ui-dialog-content').dialog('destroy').remove()
+              Fscene10()
             }
-            $(this).on('dialogclose', Fscene7).dialog('close').dialog('destroy').remove()
-          },
-          'Cabine': function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove() }
+          }, 1000)
         }
 
-        let oOption = {
-          buttons: oBouton,
-          title: 'Scène 6',
-          show: { effect: 'blind' },
-          width: 600
-        }
-
-        $(shtml).dialog(oOption)
-      } // fin Fscene6
-
-      // Debut Fscene7 (scène chronométrée avec setTimeout)
-      let Fscene7 = function () { // Début Fscene7
-        Fstop()
-        Fplay('battement.mp3')
-        score++
-        clearTimeout(timerChrono)
-
-        let shtml = '<div>'
-        shtml += '<h3>Le couloir</h3>'
-        shtml += '<p>La poursuite commence. Réagis avant la fin du chrono.</p>'
-        shtml += '<video src="CoursePoursuite.mp4" autoplay playsinline width="320"></video>'
-        shtml += '</div>'
-
-        let oBouton = {
-          'Réserve': function () {
-            clearTimeout(timerChrono)
-            $(this).on('dialogclose', Fscene8).dialog('close').dialog('destroy').remove()
-          },
-          'Fuir': function () {
-            clearTimeout(timerChrono)
-            $(this).on('dialogclose', FsceneFin4).dialog('close').dialog('destroy').remove()
+        let FajouterObjet = function (objet) {
+          if (!inventaire.includes(objet)) {
+            inventaire.push(objet)
+          }
+          if ($('#idInventaire').length > 0) {
+            $('#idInventaire').text('Inventaire : ' + (inventaire.length ? inventaire.join(' - ') : 'vide'))
           }
         }
 
-        let oOption = {
-          buttons: oBouton,
-          title: 'Scène 7',
-          show: { effect: 'blind' },
-          width: 600
+        let FdialogueRouge = function (txt) {
+          return '<p style="color:#ff2e2e; font-weight:bold; font-style:italic;">' + txt + '</p>'
         }
 
-        $(shtml).dialog(oOption)
+        // Debut de Fscene0
+        let Fscene0 = function () {
+          FstopZIK()
+          Fstop()
+          clearInterval(timerChrono)
+          $('#idChrono').remove()
+          $('#idInventaire').remove()
+          $('#idBandeau').remove()
 
-        timerChrono = setTimeout(function () {
-          $("button:contains('Fuir')").trigger('click')
-        }, 15000)
-      } // fin Fscene7
+          nomJoueur = ''
+          inventaire = []
+          aTicket1 = false
+          aProjecteur3 = false
+          aBoites6 = false
+          aCleCouloir = false
+          aPassSalarie = false
+          badgeOK = false
+          tempsRestant = 600
 
-      // Debut Fscene8
-      let Fscene8 = function () { // Début Fscene8
-        Fstop()
-        Fplay('battement.mp3')
-        score++
+          let shtml = '<div>'
+          shtml += '<p>Vendredi, 21h30 - Cinéma Horrescape : La Dernière Séance.<br>Le film démarre et, après de longues minutes, il devient étrange, comme si les personnages fixaient la salle. 23h48 : le générique tombe, les lumières se rallument. Plus de réseau, portes verrouillées, et l\'écran géant s\'allume et affiche : "Vous avez 10 minutes pour sortir. Bonne chance."</p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="HommeDevantMess.png" style="max-width:100%; max-height:220px;"></center>'
+          shtml += '<p>Quel est ton nom, spectateur ? <input type="text" id="idNom" placeholder="Ton nom ?"></p>'
+          shtml += '</div>'
 
-        let shtml = '<div>'
-        shtml += '<h3>La réserve</h3>'
-        shtml += '<p>Tu es caché entre les cartons.</p>'
-        shtml += '<div id="retour8"></div>'
-        shtml += '<hr/>'
-        shtml += '<center><img src="réserve.jpeg" width="220"></center>'
-        shtml += '</div>'
+          let oBouton = {
+            'Let\'s go !': function () {
+              nomJoueur = $('#idNom').val().trim() // Nom joueur
+              if (nomJoueur === '') { // Si nom vide : pas de départ ! 
+                $('<div><p>Même les films ont un titre !</p></div>').dialog({ title: 'Attention' })
+                return
+              }
+              $('#idBandeau').remove()
+              $('#idInventaire').remove()
+              $('body').append('<div id="idBandeau">Spectateur : ' + nomJoueur + '</div>')
+              $('body').append('<div id="idInventaire">Inventaire : vide</div>')
+              FlancerChrono()
+              $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()
+               },
+          }
 
-        let oBouton = {
-          'Fouiller': function () {
-            aPassSalarie = true
-            FajouterObjet('Pass salarié', 15)
-            $('#retour8').html('<p>Pass salarié trouvé.</p><img src="pass.jpeg" width="180">')
-          },
-          'Sortie': function () { $(this).on('dialogclose', FsceneSortie).dialog('close').dialog('destroy').remove() },
-          'Couloir': function () { $(this).on('dialogclose', Fscene7).dialog('close').dialog('destroy').remove() }
-        }
+          let oOption = {
+            buttons: oBouton,
+            title: 'HORRESCAPE : LA DERNIÈRE SÉANCE',
+            show: {effect: 'blind'},
+            width: 600
+          }
 
-        let oOption = {
-          buttons: oBouton,
-          title: 'Scène 8',
-          show: { effect: 'blind' },
-          width: 600
-        }
+          $(shtml).dialog(oOption)
+        } // fin Fscene0
 
-        $(shtml).dialog(oOption)
-      } // fin Fscene8
+        // Fscene1 : La salle de cinéma
+        let Fscene1 = function () {
+          Fstop()
+          FplayZIK()
+          // Jouer le bruit de la scène 
+          Fplay('???.mp3')
 
-      // Debut FsceneSortie
-      let FsceneSortie = function () { // Début FsceneSortie
-        Fstop()
-        Fplay('SCENE11.mp3')
-        score++
+          let shtml = '<div>'
+          shtml += '<p>Les portes claquent derrière toi et sont maintenant verrouillées de l\'exterieur. Tu es seul dans la salle.<br>Soudain, l\'écran s\'allume et affiche le compte à rebours : 10 minutes pour sortir.</p>'
+          shtml += FdialogueRouge('"Si je reste planté là, je n\'en sortirai jamais d\'ici..."')
+          shtml += '<hr/>'
+          shtml += '<center><img src="HommeDevantMess.png" style="max-width:100%; max-height:220px;"></center>'
+          shtml += '</div>'
 
-        let shtml = '<div>'
-        shtml += '<h3>La sortie</h3>'
-        shtml += '<p>Ordre décroissant... Code : <input type="text" id="idCode631" maxlength="3"></p>'
-        shtml += '<div id="retourSortie"></div>'
-        shtml += '<hr/>'
-        shtml += '<center><img src="lasortie.jpeg" width="220"></center>'
-        shtml += '</div>'
+          let oBouton = {
+            'Examiner les sièges': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() },
+            'Aller dans le hall': function () { $(this).on('dialogclose', Fscene3).dialog('close').dialog('destroy').remove() }
+          }
 
-        let oBouton = {
-          'Valider': function () {
-            if (!aPassSalarie) {
-              $('#retourSortie').html('<p>Pass salarié requis.</p>')
-              return
+          let oOption = {
+            buttons: oBouton,
+            title: 'La salle de cinéma',
+            show: {effect: 'blind'},
+            width: 600
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene1
+
+        // Fscene2 : Les sièges
+        let Fscene2 = function () {
+          Fstop()
+          Fplay('SCENE2.mp3')
+
+          let shtml = '<div>'
+          shtml += '<p>Le froid qui s\'installe dans la salle commence a devenir insupportable. Tu te retrouves seul, au milieu de tous ces fauteuils dans la pénombre. Au fond de la salle, des pas sourds résonnent sur la moquette, comme si quelqu\'un avançait à ton rythme... Reste discret et ne te fais pas remarquer.</p>'
+          shtml += '<div id="retour2"></div>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="SIEGES.jpeg" style="max-width:100%; max-height:220px;"></center>'
+          shtml += '</div>'
+
+          let oBouton = {
+            'Rangée gauche': function () {
+              aTicket1 = true
+              FajouterObjet('Ticket (1)')
+              Fplay('ticket.mp3') // trouver son ticket 
+              $('#retour2').html('<p style="color:#ffd27d;">Tu trouves un vieux ticket froissé portant le chiffre 1.</p>')
+              $('#retour2').append('<img src="ticket 1.jpeg" style="max-width:100%; max-height:140px; margin-top:6px;">')
+            },
+            'Rangée droite': function () {
+              FperdreTemps(30)
+              $('#retour2').html(FdialogueRouge('"Rien d\'utile ici... juste un bruit qui fait sursauter ! (-30s)"'))
+            },
+            'Se cacher': function () {
+              FperdreTemps(45)
+              $('#retour2').html(FdialogueRouge('"Trop de bruit... j\'espère qu\'il n\'a pas trop entendu !" (-45s)'))
+            },
+            'Aller dans la cabine': function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove() },
+            'Retourner devant l\'écran': function () { $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove() }
+          }
+
+          let oOption = {
+            buttons: oBouton,
+            title: 'Les sièges',
+            show: {effect: 'blind'},
+            width: 600
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene2
+
+        // Fscene3 : Le hall
+        let Fscene3 = function () {
+          Fstop()
+          Fplay('SCENE2.mp3')
+
+          let shtml = '<div>'
+          shtml += '<p>Une lumière blanche, presque aveuglante, éclaire le hall. La porte principale est bloquée. Tu remarques une alarme qui clignote en silence, qui pourrait s\'activer à tout moment et en face, une porte battante menant vers la cabine de projection.</p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="lehall.jpeg" style="max-width:100%; max-height:220px;"></center>'
+          shtml += '</div>'
+
+          let oBouton = {
+            'Entrer dans la cabine': function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove() },
+            'Forcer la porte': function () { $(this).on('dialogclose', Fscene9).dialog('close').dialog('destroy').remove() }
+          }
+
+          let oOption = {
+            buttons: oBouton,
+            title: 'Le hall',
+            show: {effect: 'blind'},
+            width: 600
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene3
+
+        // Fscene4 : La cabine de projection
+        let Fscene4 = function () {
+          Fstop()
+          Fplay('SCENE4.mp3')
+
+          let shtml = '<div>'
+          shtml += '<p>Une odeur de renfermé et de poussière pique la gorge dès que tu pousses la porte de la cabine. Le projecteur est posé là au centre de la table. Il est éteint.</p>'
+          shtml += FdialogueRouge('"Il marche encore ?"')
+          shtml += '<div id="retour4"></div>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="lacabine.jpeg" style="max-width:100%; max-height:220px;"></center>'
+          shtml += '</div>'
+
+          let oBouton = {
+            'Allumer le projecteur': function () {
+              aProjecteur3 = true
+              FajouterObjet('Projection (3)')
+              Fplay('ticket.mp3') // son de projecteur qui s'allume 
+              $('#retour4').html('<p style="color:#FFD27D;">Le projecteur s\'allume et diffuse sur le mur un message contenant le chiffre 3.</p>')
+              $('#retour4').append('<img src="projecteur3.jpeg" style="max-width:100%; max-height:140px; margin-top:6px;">')
+            },
+            'Manipuler brusquement': function () {
+              FperdreTemps(20)
+              Fplay('ticket.mp3') // son tout cassé
+              $('#retour4').html(FdialogueRouge('"Le projecteur grince... j\'ai cru voir une ombre passer derrière la vitre !" (-20s)'))
+            },
+            'Aller vers le téléphone': function () { $(this).on('dialogclose', Fscene5).dialog('close').dialog('destroy').remove() },
+            'Retourner aux sièges': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() }
+          }
+
+          let oOption = {
+            buttons: oBouton,
+            title: 'La cabine de projection',
+            show: {effect: 'blind'},
+            width: 600
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene4
+
+        // Fscene5 : Le téléphone
+        let Fscene5 = function () {
+          Fstop()
+          Fplay('SCENE5.mp3')
+
+          let shtml = '<div>'
+          shtml += '<p>Un vieux téléphone fixe se met à sonner dans l\'ombre, faisant écho dans le silence du cinéma. Tu décroches et entends une voix, qui semble être un message enregistré qui tourne en boucle.</p>'
+          shtml += FdialogueRouge('Voix au téléphone : ""Si quelqu\'un entend ça... il m\'a retrouvé et ne va pas tarder a arriver. Ne forcez jamais la porte du hall, et n\'oubliez pas la clé derrière la caisse de la confiserie !"')
+          shtml += '<hr/>'
+          shtml += '<center><img src="letelephone.jpeg" style="max-width:100%; max-height:220px;"></center>'
+          shtml += '</div>'
+
+          let oBouton = {
+            'Aller à la confiserie': function () { $(this).on('dialogclose', Fscene6).dialog('close').dialog('destroy').remove() },
+            'Retourner dans la cabine': function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove() }
+          }
+
+          let oOption = {
+            buttons: oBouton,
+            title: 'Le téléphone',
+            show: {effect: 'blind'},
+            width: 600
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene5
+
+        // Fscene6 : La confiserie
+        let Fscene6 = function () {
+          Fstop()
+          Fplay('SCENE6.mp3')
+
+          let shtml = '<div>'
+          shtml += '<p>Les vitrines à pop-corn et les étagères de bonbons sont figées sous une fine couche de poussière. Au sol du comptoir, des boîtes. Toutes sont à l\'endroit, remplies de pop-corn.</p>'
+          shtml += '<div id="retour6"></div>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="popcorn.jpeg" style="max-width:100%; max-height:220px;"></center>'
+          shtml += '</div>'
+
+          let oBouton = {
+            'Compter les boîtes': function () {
+              aBoites6 = true
+              FajouterObjet('Boîtes (6)')
+              $('#retour6').html('<p style="color:#FFD27D;">Tu comptes les boîtes au sol : il y en a 6.</p>')
+            },
+            'Fouiller arrière-caisse': function () {
+              aCleCouloir = true
+              FajouterObjet('Clé du couloir')
+              Fplay('ticket.mp3') // son trouvaille clé !
+              $('#retour6').html('<p style="color:#FFD27D;">Tu trouves la clé pour ouvrir la porte vers le couloir.</p>')
+              $('#retour6').append('<img src="cle.jpeg" style="max-width:100%; max-height:140px; margin-top:6px;">')
+            },
+            'Partir vers le couloir': function () {
+              if (!aCleCouloir) {
+                $('#retour6').html(FdialogueRouge('Voix du cinéma : "Avant de passer à la prochaine étape, tu devras te munir d\'un objet... fouille bien pour trouver la clé."'))
+                return
+              }
+              $(this).on('dialogclose', Fscene7).dialog('close').dialog('destroy').remove()
+            },
+            'Retourner à la cabine': function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove() }
+          }
+
+          let oOption = {
+            buttons: oBouton,
+            title: 'La confiserie',
+            show: {effect: 'blind'},
+            width: 600
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene6
+
+        // Fscene7 : Le couloir (poursuite)
+        let timerVideo7 = null
+
+        let Fscene7 = function () {
+          Fstop()
+          Fplay('battement.mp3')
+          clearTimeout(timerVideo7)
+
+          let shtml = '<div style="text-align:center">'
+          shtml += '<p>Avec ta clé tu ouvres la porte qui te met face à cet immense couloir étroit et sombre... mais soudain, quelque chose bondit derrière toi. La poursuite commence.</p>'
+          shtml += '<video src="CoursePoursuite.mp4" autoplay playsinline style="width:100%; max-height:260px;"></video>'
+          shtml += '<p id="msgAttente7">Attends la fin de la séquence (15 secondes)...</p>'
+          shtml += '</div>'
+
+            let oBouton = {
+            'Sortir de la cachette': function () {
+              clearTimeout(timerVideo7)
+              Fstop()
+              Fplay('ticket.mp3') // cri 
+              $(this).on('dialogclose', FsceneFin4).dialog('close').dialog('destroy').remove()
+              },
+             'Rester caché et ouvrir la porte de derrière': function () {
+              clearTimeout(timerVideo7)
+              Fstop()
+              Fplay('ticket.mp3') // essouflement/battements de coeur 
+              $(this).on('dialogclose', Fscene8).dialog('close').dialog('destroy').remove()
+              }
             }
-            if ($('#idCode631').val().trim() === '631') {
-              score += 20
-              $(this).on('dialogclose', Fscene11).dialog('close').dialog('destroy').remove()
-            } else {
-              $('#retourSortie').html('<p>Code incorrect.</p>')
+          let oOption = {
+            buttons: oBouton,
+            title: 'Le couloir',
+            show: { effect: 'blind' },
+            width: 600,
+            closeOnEscape: false,
+            open: function () {
+              $(this).parent().find('.ui-dialog-titlebar-close').hide()
             }
-          },
-          'Réserve': function () { $(this).on('dialogclose', Fscene8).dialog('close').dialog('destroy').remove() }
-        }
+          }
+          let $dial = $(shtml).dialog(oOption)
+          
+          let $btn = $dial.parent().find('.ui-dialog-buttonpane button')
+          $btn.prop('disabled', true).css('opacity', 0.4)
 
-        let oOption = {
-          buttons: oBouton,
-          title: 'Sortie',
-          show: { effect: 'blind' },
-          width: 600
-        }
+          timerVideo7 = setTimeout(function () {
+            $btn.prop('disabled', false).css('opacity', 1)
+            $('#msgAttente7').text('Réagis vite !')
+          }, 15000)
+        } // fin Fscene7
 
-        $(shtml).dialog(oOption)
-      } // fin FsceneSortie
+        // Fscene8 : La réserve
+        let Fscene8 = function () {
+          Fstop()
+          Fplay('battement.mp3')
 
-      // Fin victoire
-      let Fscene11 = function () { // Début Fscene11
-        Fstop()
-        FstopZIK()
-        clearTimeout(timerChrono)
-        Fplay('clairon.mp3')
+          let shtml = '<div>'
+          shtml += '<p>Tu te glisses entre des piles de cartons et de caisses de matériel. Le souffle court, tu attends que les bruits de pas s\'éloignent.</p>'
+          shtml += '<div id="retour8"></div>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="réserve.jpeg" style="max-width:100%; max-height:220px;"></center>'
+          shtml += '</div>'
 
-        let shtml = '<div>'
-        shtml += '<h3>Victoire</h3>'
-        shtml += '<p>Bravo ' + nomJoueur + ' ! Score : ' + score + '</p>'
-        shtml += '<hr/>'
-        shtml += '<center><img src="liberte.jpeg" width="220"></center>'
-        shtml += '</div>'
+          let oBouton = {
+            'Fouiller derrière les cartons': function () {
+              aPassSalarie = true
+              FajouterObjet('Pass salarié')
+              Fplay('ticket.mp3') // bruit trouvaille pass
+              $('#retour8').html('<p style="color:#FFD27D;">Tu trouves un pass salarié pour déverrouiller le lecteur à la sortie sans déclencher l\'alarme.</p>')
+              $('#retour8').append('<img src="pass.jpeg" style="max-width:100%; max-height:140px; margin-top:6px;">')
+            },
+            'Bouger vite les cartons': function () {
+              FperdreTemps(20)
+              Fplay('ticket.mp3') // bruit de cartons qui tombent
+              $('#retour8').html(FdialogueRouge('"Un carton a glissé... s\'il entend ça, je suis fichu." (-20s)'))
+            },
+            'Sortir de la salle': function () { $(this).on('dialogclose', FsceneSortie).dialog('close').dialog('destroy').remove() },
+            'Retourner dans le couloir': function () { $(this).on('dialogclose', Fscene7).dialog('close').dialog('destroy').remove() }
+          }
 
-        let oBouton = {
-          'Recommencer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
-        }
+          let oOption = {
+            buttons: oBouton,
+            title: 'La réserve',
+            show: {effect: 'blind'},
+            width: 600
+          }
 
-        $(shtml).dialog({ buttons: oBouton, title: 'Victoire', show: { effect: 'blind' }, width: 600 })
-      } // fin Fscene11
+          $(shtml).dialog(oOption)
+        } // fin Fscene8
 
-      // Fin alarme
-      let Fscene9 = function () { // Début Fscene9
-        Fstop()
-        FstopZIK()
-        clearTimeout(timerChrono)
-        Fplay('SCENE9.mp3')
+        // FsceneSortie : Scène 9 - La sortie (Digicode 631)
+        let FsceneSortie = function () {
+          Fstop()
+          Fplay('SCENE11.mp3')
 
-        let shtml = '<div>'
-        shtml += '<h3>Défaite</h3>'
-        shtml += '<p>Fin de la partie, ' + nomJoueur + '. Score : ' + score + '</p>'
-        shtml += '<hr/>'
-        shtml += '<center><img src="lehall.jpeg" width="220"></center>'
-        shtml += '</div>'
+          let shtml = '<div>'
+          shtml += '<p>Tu arrives enfin devant la porte de sortie. Un clavier numérique clignote sur le côté, tandis que des pas lourds approchent au bout du couloir.</p>'
+          shtml += '<p style="font-size:11px; text-align:right;">ordre décroissant...</p>'
+          shtml += '<p><button type="button" id="btnBadge">Utiliser le pass salarié</button> '
+          shtml += 'Code : <input type="text" id="idCode631" maxlength="3" placeholder="___" style="width:80px; text-align:center;"> '
+          shtml += '<button type="button" id="btnValiderCode">Valider</button></p>'
+          shtml += '<div id="retourSortie"></div>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="lasortie.jpeg" style="max-width:100%; max-height:220px;"></center>'
+          shtml += '</div>'
 
-        let oBouton = {
-          'Recommencer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
-        }
+          let oBouton = {
+          'Pousser la porte': function () { $(this).on('dialogclose', Fscene11).dialog('close').dialog('destroy').remove() }
+          }
 
-        $(shtml).dialog({ buttons: oBouton, title: 'Défaite', show: { effect: 'blind' }, width: 600 })
-      } // fin Fscene9
+           let oOption = {
+            buttons: oBouton,
+            title: 'La sortie',
+            show: {effect: 'blind'},
+            width: 600,
+            open: function () {
+              $('#btnBadge').on('click', function () {
+                if (!aPassSalarie) {
+                  FperdreTemps(15)
+                  Fplay('ticket.mp3') // bruit wrong
+                  $('#retourSortie').html(FdialogueRouge('"Tu n\'as pas le pass salarié ! (-15s)"'))
+                  return
+                }
+                badgeOK = true
+                $('#retourSortie').html('<p style="color:#FFD27D;">Pass salarié utilisé : lecteur déverrouillé.</p>')
+              })
 
-      // Fin temps
-      let Fscene10 = function () { // Début Fscene10
-        Fstop()
-        FstopZIK()
-        clearTimeout(timerChrono)
-        Fplay('SCENE10.mp3')
+              $('#btnValiderCode').on('click', function () {
+                if (!badgeOK) {
+                  FperdreTemps(20)
+                  Fplay('ticket.mp3') // même bruit wrong
+                  $('#retourSortie').html(FdialogueRouge('"Passe d\'abord le pass salarié avant de taper le code ! (-20s)"'))
+                  return
+                }
+                let code = $('#idCode631').val().trim()
+                if (code === '631') {
+                  $dial.dialog('close').dialog('destroy').remove()
+                  Fplay('ticket.mp3') // bruit reussite ! 
+                  Fscene11()
+                } else {
+                  FperdreTemps(25)
+                  $('#retourSortie').html(FdialogueRouge('"Le clavier bip en rouge... ce n\'est pas le bon ordre !" (-25s)'))
+                }
+              })
+            }
+          }
+          $(shtml).dialog(oOption)
+          } // fin FsceneSortie
 
-        let shtml = '<div>'
-        shtml += '<h3>Défaite</h3>'
-        shtml += '<p>Fin de la partie, ' + nomJoueur + '. Score : ' + score + '</p>'
-        shtml += '<hr/>'
-        shtml += '<center><img src="HommeDevantMess.png" width="220"></center>'
-        shtml += '</div>'
+         // FIN 1 : La liberté (Fscene11)
+        let Fscene11 = function () {
+          Fstop()
+          clearInterval(timerChrono)
+          Fplay('clairon.mp3') // son de win !
 
-        let oBouton = {
-          'Recommencer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
-        }
+          let shtml = '<div>'
+          shtml += '<p>Le code 631 fonctionne ! Tu réussis à sortir du cinéma.</p>'
+          shtml += '<p>Bravo ' + nomJoueur + ' !</p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="liberte.jpeg" style="max-width:100%; max-height:220px;"></center>'
+          shtml += '</div>'
 
-        $(shtml).dialog({ buttons: oBouton, title: 'Défaite', show: { effect: 'blind' }, width: 600 })
-      } // fin Fscene10
+          let oBouton = {
+            'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
+          }
 
-      // Fin monstre
-      let FsceneFin4 = function () { // Début FsceneFin4
-        Fstop()
-        FstopZIK()
-        clearTimeout(timerChrono)
-        Fplay('SCENE8.mp3')
+          let oOption = {
+            buttons: oBouton,
+            title: 'LA LIBERTÉ',
+            show: {effect: 'blind'},
+            width: 600
+          }
 
-        let shtml = '<div>'
-        shtml += '<h3>Défaite</h3>'
-        shtml += '<p>Fin de la partie, ' + nomJoueur + '. Score : ' + score + '</p>'
-        shtml += '<hr/>'
-        shtml += '<center><img src="attrape.jpeg" width="220"></center>'
-        shtml += '</div>'
+          $(shtml).dialog(oOption)
+        } // fin Fscene11
+        
+        // FIN 2 : Échec - Alarme (Fscene9)
+        let Fscene9 = function () {
+          Fstop()
+          clearInterval(timerChrono)
+          Fplay('SCENE9.mp3') // son alarme 
 
-        let oBouton = {
-          'Recommencer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
-        }
+          let shtml = '<div>'
+          shtml += '<p>Tu forces la porte bloquée du hall. L\'alarme se déclenche et les issues restent fermées.</p>'
+          shtml += '<p>Fin de la partie pour toi, ' + nomJoueur + '.</p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="lehall.jpeg" style="max-width:100%; max-height:220px;"></center>'
+          shtml += '</div>'
 
-        $(shtml).dialog({ buttons: oBouton, title: 'Défaite', show: { effect: 'blind' }, width: 600 })
-      } // fin FsceneFin4
+          let oBouton = {
+            'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
+          }
 
-      Fscene0()
-    }) // fin du JQuery
+          let oOption = {
+            buttons: oBouton,
+            title: 'ÉCHEC - ALARME',
+            show: {effect: 'blind'},
+            width: 600
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin 2 - Fscene9
+
+        // FIN 3 : Temps écoulé (Fscene10)
+        let Fscene10 = function () {
+          Fstop()
+          FstopZIK()
+          clearInterval(timerChrono)
+          Fplay('SCENE10.mp3')
+
+          let shtml = '<div>'
+          shtml += '<p>Le compte à rebours arrive à zéro. La séance recommence.</p>'
+          shtml += '<p>Fin de la partie pour toi, ' + nomJoueur + '.</p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="HommeDevantMess.png" width="220"></center>'
+          shtml += '</div>'
+
+          let oBouton = {
+            'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
+          }
+
+          let oOption = {
+            buttons: oBouton,
+            title: 'TEMPS ÉCOULÉ',
+            show: {effect: 'blind'},
+            width: 600
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin 3 - Fscene10
+
+        // FIN 4 : Attrapé par le monstre (FsceneFin4)
+        let FsceneFin4 = function () {
+          Fstop()
+          clearInterval(timerChrono)
+          Fplay('SCENE8.mp3')
+
+          let shtml = '<div>'
+          shtml += '<p>Tu n\'as pas réussi à fuir à temps. Le monstre te rattrape dans le couloir.</p>'
+          shtml += '<p>Fin de la partie pour toi, ' + nomJoueur + '.</p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="attarapé.jpeg" width="220"></center>'
+          shtml += '</div>'
+
+          let oBouton = {
+            'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
+          }
+
+          let oOption = {
+            buttons: oBouton,
+            title: 'ATTRAPÉ PAR LE MONSTRE',
+            show: {effect: 'blind'},
+            width: 600
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin FsceneFin4
+
+        // Invoquer Fscene0 pour démarrer le jeu
+        Fscene0()
+
+      }) // fin du JQuery
+
   </script>
 </body>
 
