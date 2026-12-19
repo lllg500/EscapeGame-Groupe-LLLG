@@ -198,8 +198,6 @@
         let Fscene1 = function () {
           Fstop()
           FplayZIK()
-          // Jouer le bruit de la scène 
-          Fplay('???.mp3')
 
           let shtml = '<div>'
           shtml += '<p>Les portes claquent derrière toi et sont maintenant verrouillées de l\'exterieur. Tu es seul dans la salle.<br>Soudain, l\'écran s\'allume et affiche le compte à rebours : 10 minutes pour sortir.</p>'
@@ -294,7 +292,7 @@
         // Fscene4 : La cabine de projection
         let Fscene4 = function () {
           Fstop()
-          Fplay('SCENE4.mp3')
+          Fplay('projecteur.mp3')
 
           let shtml = '<div>'
           shtml += '<p>Une odeur de renfermé et de poussière pique la gorge dès que tu pousses la porte de la cabine. Le projecteur est posé là au centre de la table. Il est éteint.</p>'
@@ -334,7 +332,7 @@
         // Fscene5 : Le téléphone
         let Fscene5 = function () {
           Fstop()
-          Fplay('SCENE5.mp3')
+          Fplay('téléphone.mp3')
 
           let shtml = '<div>'
           shtml += '<p>Un vieux téléphone fixe se met à sonner dans l\'ombre, faisant écho dans le silence du cinéma. Tu décroches et entends une voix, qui semble être un message enregistré qui tourne en boucle.</p>'
@@ -581,7 +579,7 @@
         let Fscene9 = function () {
           Fstop()
           clearInterval(timerChrono)
-          Fplay('SCENE9.mp3') // son alarme 
+          Fplay('alarme.mp3') // son alarme 
 
           let shtml = '<div>'
           shtml += '<p>Tu forces la porte bloquée du hall. L\'alarme se déclenche et les issues restent fermées.</p>'
@@ -636,7 +634,7 @@
         let FsceneFin4 = function () {
           Fstop()
           clearInterval(timerChrono)
-          Fplay('SCENE8.mp3')
+          Fplay('cri.mp3')
 
           let shtml = '<div>'
           shtml += '<p>Tu n\'as pas réussi à fuir à temps. Le monstre te rattrape dans le couloir.</p>'
