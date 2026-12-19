@@ -13,12 +13,12 @@
   <!-- adapter le thème choisir :  -->
   <link rel="stylesheet" href="https://unpkg.com/jquery-ui/dist/themes/ui-darkness/jquery-ui.min.css">
 
-  <!-- ajouter balise de style -->
-  <link rel="stylesheet" href="style.css">
-
-  <!-- Musique jeu + background -->
+   <!-- preload music et image de fond-->
   <link rel="preload" href="sonDeFondBIS.mp3" as="audio" type="audio/mpeg" fetchpriority="high">
   <link rel="preload" href="jeuvideo1.jpg" as="image" type="image/jpeg" fetchpriority="high">
+
+  <!-- ajouter balise de style -->
+  <link rel="stylesheet" href="style.css">
 
 </head>
 
@@ -609,6 +609,7 @@
         // FIN 3 : Temps écoulé (Fscene10)
         let Fscene10 = function () {
           Fstop()
+          FstopZIK()
           clearInterval(timerChrono)
           Fplay('SCENE10.mp3')
 
@@ -616,7 +617,7 @@
           shtml += '<p>Le compte à rebours arrive à zéro. La séance recommence.</p>'
           shtml += '<p>Fin de la partie pour toi, ' + nomJoueur + '.</p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="HommeDevantMess.png" style="max-width:100%; max-height:220px;"></center>'
+          shtml += '<center><img src="HommeDevantMess.png" width="220"></center>'
           shtml += '</div>'
 
           let oBouton = {
@@ -643,7 +644,7 @@
           shtml += '<p>Tu n\'as pas réussi à fuir à temps. Le monstre te rattrape dans le couloir.</p>'
           shtml += '<p>Fin de la partie pour toi, ' + nomJoueur + '.</p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="attarapé.jpeg" style="max-width:100%; max-height:220px;"></center>'
+          shtml += '<center><img src="attarapé.jpeg" width="220"></center>'
           shtml += '</div>'
 
           let oBouton = {
