@@ -27,7 +27,7 @@
   <script>
     $(document).ready(
       function () {
-        
+
         // écrire le JQuery ici
         console.log('** JQuery ' + $.fn.jquery + ' prêt **')
 
@@ -41,11 +41,11 @@
         let aPassSalarie = false
         let badgeOK = false
 
-         // Fstop
+        // Fstop
         let Fstop = function () {
           $('#idFX').remove()
         } //fin Fstop
-        
+
         // Fplay
         let Fplay = function (Pfile) {
           Fstop()
@@ -73,7 +73,7 @@
           $('body').append(oBT)
           oBT.on('click', FcontinueZIK)
         } //fin FpauseZIK
-        
+
         // FcontinueZIK 
         let FcontinueZIK = function () {
           let oAudio = $('#idZIK')
@@ -90,7 +90,7 @@
           $('#idBTzik').remove()
           $('#idZIK').remove()
         } //fin FstopZIK
-        
+
         // Chrono 
         let tempsRestant = 600 // (10 minutes)
         let timerChrono = null
@@ -172,7 +172,7 @@
             'Let\'s go !': function () {
               nomJoueur = $('#idNom').val().trim() // Nom joueur
               if (nomJoueur === '') { // Si nom vide : pas de départ ! 
-                $('<div><p>Même les films ont un titre !</p></div>').dialog({ title: 'Attention' })
+                $('<div><p>Même les films ont un titre !</p></div>').dialog({title: 'Attention'})
                 return
               }
               $('#idBandeau').remove()
@@ -181,7 +181,7 @@
               $('body').append('<div id="idInventaire">Inventaire : vide</div>')
               FlancerChrono()
               $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()
-               },
+            },
           }
 
           let oOption = {
@@ -209,8 +209,8 @@
           shtml += '</div>'
 
           let oBouton = {
-            'Examiner les sièges': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() },
-            'Aller dans le hall': function () { $(this).on('dialogclose', Fscene3).dialog('close').dialog('destroy').remove() }
+            'Examiner les sièges': function () {$(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove()},
+            'Aller dans le hall': function () {$(this).on('dialogclose', Fscene3).dialog('close').dialog('destroy').remove()}
           }
 
           let oOption = {
@@ -251,8 +251,8 @@
               FperdreTemps(45)
               $('#retour2').html(FdialogueRouge('"Trop de bruit... j\'espère qu\'il n\'a pas trop entendu !" (-45s)'))
             },
-            'Aller dans la cabine': function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove() },
-            'Retourner devant l\'écran': function () { $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove() }
+            'Aller dans la cabine': function () {$(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove()},
+            'Retourner devant l\'écran': function () {$(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()}
           }
 
           let oOption = {
@@ -277,8 +277,8 @@
           shtml += '</div>'
 
           let oBouton = {
-            'Entrer dans la cabine': function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove() },
-            'Forcer la porte': function () { $(this).on('dialogclose', Fscene9).dialog('close').dialog('destroy').remove() }
+            'Entrer dans la cabine': function () {$(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove()},
+            'Forcer la porte': function () {$(this).on('dialogclose', Fscene9).dialog('close').dialog('destroy').remove()}
           }
 
           let oOption = {
@@ -317,8 +317,8 @@
               Fplay('ticket.mp3') // son tout cassé
               $('#retour4').html(FdialogueRouge('"Le projecteur grince... j\'ai cru voir une ombre passer derrière la vitre !" (-20s)'))
             },
-            'Aller vers le téléphone': function () { $(this).on('dialogclose', Fscene5).dialog('close').dialog('destroy').remove() },
-            'Retourner aux sièges': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() }
+            'Aller vers le téléphone': function () {$(this).on('dialogclose', Fscene5).dialog('close').dialog('destroy').remove()},
+            'Retourner aux sièges': function () {$(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove()}
           }
 
           let oOption = {
@@ -344,8 +344,8 @@
           shtml += '</div>'
 
           let oBouton = {
-            'Aller à la confiserie': function () { $(this).on('dialogclose', Fscene6).dialog('close').dialog('destroy').remove() },
-            'Retourner dans la cabine': function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove() }
+            'Aller à la confiserie': function () {$(this).on('dialogclose', Fscene6).dialog('close').dialog('destroy').remove()},
+            'Retourner dans la cabine': function () {$(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove()}
           }
 
           let oOption = {
@@ -390,7 +390,7 @@
               }
               $(this).on('dialogclose', Fscene7).dialog('close').dialog('destroy').remove()
             },
-            'Retourner à la cabine': function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove() }
+            'Retourner à la cabine': function () {$(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove()}
           }
 
           let oOption = {
@@ -417,24 +417,24 @@
           shtml += '<p id="msgAttente7">Attends la fin de la séquence (15 secondes)...</p>'
           shtml += '</div>'
 
-            let oBouton = {
+          let oBouton = {
             'Sortir de la cachette': function () {
               clearTimeout(timerVideo7)
               Fstop()
               Fplay('ticket.mp3') // cri 
               $(this).on('dialogclose', FsceneFin4).dialog('close').dialog('destroy').remove()
-              },
-             'Rester caché et ouvrir la porte de derrière': function () {
+            },
+            'Rester caché et ouvrir la porte de derrière': function () {
               clearTimeout(timerVideo7)
               Fstop()
               Fplay('ticket.mp3') // essouflement/battements de coeur 
               $(this).on('dialogclose', Fscene8).dialog('close').dialog('destroy').remove()
-              }
             }
+          }
           let oOption = {
             buttons: oBouton,
             title: 'Le couloir',
-            show: { effect: 'blind' },
+            show: {effect: 'blind'},
             width: 600,
             closeOnEscape: false,
             open: function () {
@@ -442,7 +442,7 @@
             }
           }
           let $dial = $(shtml).dialog(oOption)
-          
+
           let $btn = $dial.parent().find('.ui-dialog-buttonpane button')
           $btn.prop('disabled', true).css('opacity', 0.4)
 
@@ -477,8 +477,8 @@
               Fplay('ticket.mp3') // bruit de cartons qui tombent
               $('#retour8').html(FdialogueRouge('"Un carton a glissé... s\'il entend ça, je suis fichu." (-20s)'))
             },
-            'Sortir de la salle': function () { $(this).on('dialogclose', FsceneSortie).dialog('close').dialog('destroy').remove() },
-            'Retourner dans le couloir': function () { $(this).on('dialogclose', Fscene7).dialog('close').dialog('destroy').remove() }
+            'Sortir de la salle': function () {$(this).on('dialogclose', FsceneSortie).dialog('close').dialog('destroy').remove()},
+            'Retourner dans le couloir': function () {$(this).on('dialogclose', Fscene7).dialog('close').dialog('destroy').remove()}
           }
 
           let oOption = {
@@ -508,10 +508,10 @@
           shtml += '</div>'
 
           let oBouton = {
-          'Pousser la porte': function () { $(this).on('dialogclose', Fscene11).dialog('close').dialog('destroy').remove() }
+            'Pousser la porte': function () {$(this).on('dialogclose', Fscene11).dialog('close').dialog('destroy').remove()}
           }
 
-           let oOption = {
+          let oOption = {
             buttons: oBouton,
             title: 'La sortie',
             show: {effect: 'blind'},
@@ -548,9 +548,9 @@
             }
           }
           $(shtml).dialog(oOption)
-          } // fin FsceneSortie
+        } // fin FsceneSortie
 
-         // FIN 1 : La liberté (Fscene11)
+        // FIN 1 : La liberté (Fscene11)
         let Fscene11 = function () {
           Fstop()
           clearInterval(timerChrono)
@@ -564,7 +564,7 @@
           shtml += '</div>'
 
           let oBouton = {
-            'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
+            'Rejouer': function () {$(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove()}
           }
 
           let oOption = {
@@ -576,7 +576,7 @@
 
           $(shtml).dialog(oOption)
         } // fin Fscene11
-        
+
         // FIN 2 : Échec - Alarme (Fscene9)
         let Fscene9 = function () {
           Fstop()
@@ -591,7 +591,7 @@
           shtml += '</div>'
 
           let oBouton = {
-            'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
+            'Rejouer': function () {$(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove()}
           }
 
           let oOption = {
@@ -619,7 +619,7 @@
           shtml += '</div>'
 
           let oBouton = {
-            'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
+            'Rejouer': function () {$(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove()}
           }
 
           let oOption = {
@@ -646,7 +646,7 @@
           shtml += '</div>'
 
           let oBouton = {
-            'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
+            'Rejouer': function () {$(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove()}
           }
 
           let oOption = {
