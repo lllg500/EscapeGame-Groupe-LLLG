@@ -552,7 +552,34 @@
           }
           $(shtml).dialog(oOption)
           } // fin FsceneSortie
-       
+
+         // FIN 1 : La liberté (Fscene11)
+        let Fscene11 = function () {
+          Fstop()
+          clearInterval(timerChrono)
+          Fplay('SCENE11.mp3')
+
+          let shtml = '<div>'
+          shtml += '<p>Le code 631 fonctionne ! Tu réussis à sortir du cinéma.</p>'
+          shtml += '<p>Bravo ' + nomJoueur + ' !</p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="liberte.jpeg" style="max-width:100%; max-height:220px;"></center>'
+          shtml += '</div>'
+
+          let oBouton = {
+            'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
+          }
+
+          let oOption = {
+            buttons: oBouton,
+            title: 'FIN 1 : LA LIBERTÉ',
+            show: {effect: 'blind'},
+            width: 600
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene11
+        
         // FIN 2 : Échec - Alarme (Fscene9)
         let Fscene9 = function () {
           Fstop()
@@ -633,33 +660,6 @@
 
           $(shtml).dialog(oOption)
         } // fin FsceneFin4
-
-        // FIN 1 : La liberté (Fscene11)
-        let Fscene11 = function () {
-          Fstop()
-          clearInterval(timerChrono)
-          Fplay('SCENE11.mp3')
-
-          let shtml = '<div>'
-          shtml += '<p>Le code 631 fonctionne ! Tu réussis à sortir du cinéma.</p>'
-          shtml += '<p>Bravo ' + nomJoueur + ' !</p>'
-          shtml += '<hr/>'
-          shtml += '<center><img src="liberte.jpeg" style="max-width:100%; max-height:220px;"></center>'
-          shtml += '</div>'
-
-          let oBouton = {
-            'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
-          }
-
-          let oOption = {
-            buttons: oBouton,
-            title: 'FIN 1 : LA LIBERTÉ',
-            show: {effect: 'blind'},
-            width: 600
-          }
-
-          $(shtml).dialog(oOption)
-        } // fin Fscene11
 
         // Invoquer Fscene0 pour démarrer le jeu
         Fscene0()
