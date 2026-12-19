@@ -217,7 +217,7 @@
 
           let oOption = {
             buttons: oBouton,
-            title: 'Scène 1 - La salle de cinéma',
+            title: 'La salle de cinéma',
             show: {effect: 'blind'},
             width: 600
           }
@@ -259,7 +259,7 @@
 
           let oOption = {
             buttons: oBouton,
-            title: 'Scène 2 - Les sièges',
+            title: 'Les sièges',
             show: {effect: 'blind'},
             width: 600
           }
@@ -270,7 +270,7 @@
         // Fscene3 : Le hall
         let Fscene3 = function () {
           Fstop()
-          Fplay('SCENE3.mp3')
+          Fplay('SCENE2.mp3')
 
           let shtml = '<div>'
           shtml += '<p>Une lumière blanche, presque aveuglante, éclaire le hall. La porte principale est bloquée. Tu remarques une alarme qui clignote en silence, qui pourrait s\'activer à tout moment et en face, une porte battante menant vers la cabine de projection.</p>'
@@ -285,7 +285,7 @@
 
           let oOption = {
             buttons: oBouton,
-            title: 'Scène 3 - Le hall',
+            title: 'Le hall',
             show: {effect: 'blind'},
             width: 600
           }
@@ -325,7 +325,7 @@
 
           let oOption = {
             buttons: oBouton,
-            title: 'Scène 4 - La cabine de projection',
+            title: 'La cabine de projection',
             show: {effect: 'blind'},
             width: 600
           }
@@ -352,7 +352,7 @@
 
           let oOption = {
             buttons: oBouton,
-            title: 'Scène 5 - Le téléphone',
+            title: 'Le téléphone',
             show: {effect: 'blind'},
             width: 600
           }
@@ -376,7 +376,6 @@
             'Compter les boîtes': function () {
               aBoites6 = true
               FajouterObjet('Boîtes (6)')
-              Fplay('ticket.mp3') // son compter
               $('#retour6').html('<p style="color:#FFD27D;">Tu comptes les boîtes au sol : il y en a 6.</p>')
             },
             'Fouiller arrière-caisse': function () {
@@ -398,7 +397,7 @@
 
           let oOption = {
             buttons: oBouton,
-            title: 'Scène 6 - La confiserie',
+            title: 'La confiserie',
             show: {effect: 'blind'},
             width: 600
           }
@@ -436,7 +435,7 @@
             }
           let oOption = {
             buttons: oBouton,
-            title: 'Scène 7 : Le couloir',
+            title: 'Le couloir',
             show: { effect: 'blind' },
             width: 600,
             closeOnEscape: false,
@@ -486,7 +485,7 @@
 
           let oOption = {
             buttons: oBouton,
-            title: 'Scène 8 - La réserve',
+            title: 'La réserve',
             show: {effect: 'blind'},
             width: 600
           }
@@ -516,7 +515,7 @@
 
            let oOption = {
             buttons: oBouton,
-            title: 'Scène 9 - La sortie',
+            title: 'La sortie',
             show: {effect: 'blind'},
             width: 600,
             open: function () {
@@ -572,7 +571,7 @@
 
           let oOption = {
             buttons: oBouton,
-            title: 'FIN 1 : LA LIBERTÉ',
+            title: 'LA LIBERTÉ',
             show: {effect: 'blind'},
             width: 600
           }
@@ -599,7 +598,7 @@
 
           let oOption = {
             buttons: oBouton,
-            title: 'FIN 2 : ÉCHEC - ALARME',
+            title: 'ÉCHEC - ALARME',
             show: {effect: 'blind'},
             width: 600
           }
@@ -626,7 +625,7 @@
 
           let oOption = {
             buttons: oBouton,
-            title: 'FIN 3 : TEMPS ÉCOULÉ',
+            title: 'TEMPS ÉCOULÉ',
             show: {effect: 'blind'},
             width: 600
           }
@@ -653,7 +652,7 @@
 
           let oOption = {
             buttons: oBouton,
-            title: 'FIN 4 : ATTRAPÉ PAR LE MONSTRE',
+            title: 'ATTRAPÉ PAR LE MONSTRE',
             show: {effect: 'blind'},
             width: 600
           }
