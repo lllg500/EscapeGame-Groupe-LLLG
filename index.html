@@ -136,7 +136,7 @@
         }
 
         let FdialogueRouge = function (txt) {
-          return '<p style="color:#FF2E2E; font-weight:bold; font-style:italic;">' + txt + '</p>'
+          return '<p style="color:red; font-weight:bold; font-style:italic;">' + txt + '</p>'
         }
 
         // Debut de Fscene0
@@ -234,7 +234,7 @@
             'Rangée gauche': function () {
               aTicket1 = true
               FajouterObjet('Ticket (1)') // ajouter ticket 1 dans inventaire
-              $('#retour2').html('<p>Tu trouves un vieux ticket froissé portant le chiffre 1.</p>')
+              $('#retour2').html('<p style="color:orange">Tu trouves un vieux ticket froissé portant le chiffre 1.</p>')
               $('#retour2').append('<img src="ticket 1.jpeg" style="max-width:100%; max-height:140px; margin-top:6px;">')
             },
             'Rangée droite': function () {
@@ -302,8 +302,8 @@
             'Allumer le projecteur': function () {
               aProjecteur3 = true
               FajouterObjet('Projection (3)') // ajouter dans inventaire
-              Fplay('ticket.mp3') // son de projecteur qui s'allume 
-              $('#retour4').html('<p>Le projecteur s\'allume et diffuse sur le mur un message contenant le chiffre 3.</p>')
+              Fplay('projecteur.mp3') 
+              $('#retour4').html('<p style="color:orange"> Le projecteur s\'allume et diffuse sur le mur un message contenant le chiffre 3.</p>')
               $('#retour4').append('<img src="projecteur3.jpeg" style="max-width:100%; max-height:140px; margin-top:6px;">')
             },
             'Manipuler brusquement': function () {
@@ -367,13 +367,13 @@
             'Compter les boîtes': function () {
               aBoites6 = true
               FajouterObjet('Boîtes (6)')
-              $('#retour6').html('<p>Tu comptes les boîtes au sol : il y en a 6.</p>')
+              $('#retour6').html('<p style="color:orange">Tu comptes les boîtes au sol : il y en a 6.</p>')
             },
             'Fouiller arrière-caisse': function () {
               aCleCouloir = true
               FajouterObjet('Clé du couloir')
               Fplay('trouvaille.mp3') 
-              $('#retour6').html('<p style="color:#FFD27D;">Tu trouves la clé pour ouvrir la porte vers le couloir.</p>')
+              $('#retour6').html('<p style="color:orange">Tu trouves la clé pour ouvrir la porte vers le couloir.</p>')
               $('#retour6').append('<img src="cle.jpeg" style="max-width:100%; max-height:140px; margin-top:6px;">')
             },
             'Partir vers le couloir': function () {
@@ -409,7 +409,7 @@
           let oBouton = {
             'Sortir de la cachette': function () {
               Fstop()
-              Fplay('cri.mp3') // cri 
+              Fplay('cri.mp3') 
               $(this).on('dialogclose', FsceneFin4).dialog('close').dialog('destroy').remove()
             },
             'Rester caché et ouvrir la porte de derrière': function () {
@@ -445,7 +445,7 @@
               inventaire.pass = true
               FajouterObjet('Pass salarié')
               Fplay('trouvaille.mp3') 
-              $('#retour8').html('<p style="color:#FFD27D;">Tu trouves un pass salarié pour déverrouiller le lecteur à la sortie sans déclencher l\'alarme.</p>')
+              $('#retour8').html('<p style="color:orange">Tu trouves un pass salarié pour déverrouiller le lecteur à la sortie sans déclencher l\'alarme.</p>')
               $('#retour8').append('<img src="pass.jpeg" style="max-width:100%; max-height:140px; margin-top:6px;">')
             },
             'Bouger vite les cartons': function () {
@@ -471,8 +471,9 @@
         Fstop()
         Fplay('SCENE11.mp3')
 
-        let badgeOk = false
-
+        let passValide = false 
+        let codeValide = false 
+          
         let shtml = '<div>'
         shtml += '<p>Tu arrives enfin devant la porte de sortie. Un clavier numérique clignote sur le côté, tandis que des pas lourds approchent au bout du couloir.</p>'
         shtml += '<p style="font-size:11px; text-align:right;">ordre décroissant...</p>'
@@ -488,37 +489,51 @@
         'Pousser la porte': function () {
         let code = $('#idCode631').val().trim()
 
-        if (!badgeOk) {
+        if (!aPassSalarie) {
         FperdreTemps(15)
-        $('#msgSortie').html(FdialogueRouge('"Il faut d\'abord passer le badge ! (-15s)"'))
-        } else if (code != '631') {
+        $('#retourSortie').html(FdialogueRouge('"Tu n\'as pas le pass salarié ! (-15s)"'))
+        } else if (!passValide) {
         FperdreTemps(15)
-        $('#msgSortie').html(FdialogueRouge('"Mauvais code ! (-15s)"'))
+        $('#retourSortie').html(FdialogueRouge('"Passe d\'abord le pass salarié sur le lecteur ! (-15s)"'))
+        } else if (!codeValide || code !== '631') {
+        FperdreTemps(15)
+        $('#retourSortie').html(FdialogueRouge('"Mauvais code ! (-15s)"'))
         } else {
         $(this).on('dialogclose', Fscene11).dialog('close').dialog('destroy').remove()
+        }
       }
     }
-  }
 
         let oOption = {
         buttons: oBouton,
         title: 'La sortie',
         show: { effect: 'blind' },
         width: 600,
-        open: function () {
+        }
+
+        $(shtml).dialog(oOption)
+
         $('#btnBadge').click(function () {
-        if (inventaire.pass || aPassSalarie) {
-        badgeOk = true
-        $('#msgSortie').html('<p style="color:green;"><b>Badge validé !</b></p>')
+        if (aPassSalarie) {
+        passValide = true
+        $('#retourSortie').html('<p style="color:green; font-weight:bold">Bip ! Le lecteur passe au vert : pass salarié accepté.</p>')
         } else {
         FperdreTemps(15)
-        $('#msgSortie').html(FdialogueRouge('"Je n\'ai pas de badge ! (-15s)"'))
+        $('#retourSortie').html(FdialogueRouge('"Je n\'ai aucun pass sur moi ! (-15s)"'))
         }
       })
-    }
-  }
-          
-        $(shtml).dialog(oOption)
+
+        $('#btnValiderCode').click(function () {
+        let code = $('#idCode631').val().trim()
+        if (code == '631') {
+        codeValide = true
+        $('#retourSortie').html('<p style="color:green; font-weight:bold">Bon code !</p>')
+        } else {
+        codeValide = false
+        FperdreTemps(15)
+        $('#retourSortie').html(FdialogueRouge('"Mauvais code ! (-15s)"'))
+        }
+      })
       } // fin FsceneSortie
 
         // FIN 1 : La liberté (Fscene11)
