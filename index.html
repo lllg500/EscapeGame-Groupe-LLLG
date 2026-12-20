@@ -93,48 +93,45 @@
 
         // Chrono 
         let tempsRestant = 600 // (10 minutes)
-        let timerChrono = null
+        let timerChrono = null 
 
         let FmajChrono = function () {
-          let t = Math.max(0, tempsRestant)
-          let min = Math.floor(t / 60)
-          let sec = t % 60
-          let aff = (min < 10 ? '0' : '') + min + ':' + (sec < 10 ? '0' : '') + sec
-          $('#idChrono').text('Temps : ' + aff)
+          if (tempsRestant < 0) tempsRestant = 0; // Ne pas afficher un temps négatif.
+          let min = Math.floor(tempsRestant / 60); // Obtenir les minutes.
+          let sec = tempsRestant % 60; // Obtenir les secondes.
+          if (min < 10) min = '0' + min;
+          if (sec < 10) sec = '0' + sec;
+          $('#idChrono').text('Temps : ' + min + ':' + sec);
         }
 
         let FperdreTemps = function (sec) {
-          tempsRestant = Math.max(0, tempsRestant - sec)
-          FmajChrono()
+          tempsRestant = tempsRestant - sec;
           if (tempsRestant <= 0) {
-            clearInterval(timerChrono)
-            $('.ui-dialog-content').dialog('destroy').remove()
-            Fscene10()
+          tempsRestant = 0;
+          clearInterval(timerChrono);
+          $('.ui-dialog-content').dialog('destroy').remove();
+          Fscene10();
           }
+          FmajChrono()
         }
 
         let FlancerChrono = function () {
           clearInterval(timerChrono)
           $('#idChrono').remove()
           $('body').append('<div id="idChrono">Temps : 10:00</div>')
-          FmajChrono()
-          timerChrono = setInterval(function () {
-            tempsRestant--
-            FmajChrono()
-            if (tempsRestant <= 0) {
-              clearInterval(timerChrono)
-              $('.ui-dialog-content').dialog('destroy').remove()
-              Fscene10()
-            }
-          }, 1000)
+          timerChrono = setInterval(function() {
+          FperdreTemps(1);
+          }, 1000);
         }
 
         let FajouterObjet = function (objet) {
-          if (!inventaire.includes(objet)) {
-            inventaire.push(objet)
+          if (!inventaire.includes(objet)) { // Vérifier si objet pas déjà présent
+            inventaire.push(objet) // S'il n'y est pas : l'ajouter à la fin
           }
-          if ($('#idInventaire').length > 0) {
-            $('#idInventaire').text('Inventaire : ' + (inventaire.length ? inventaire.join(' - ') : 'vide'))
+          if (inventaire.length === 0) {
+            $('#idInventaire').text('Inventaire : vide');
+            } else {
+            $('#idInventaire').text('Inventaire : ' + inventaire.join(' - '));
           }
         }
 
