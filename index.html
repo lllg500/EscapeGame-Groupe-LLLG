@@ -92,8 +92,8 @@
         } //fin FstopZIK
 
         // Chrono 
-        let temps = 600 // (10 minutes)
-        let timer = null
+        let tempsRestant = 600 // (10 minutes)
+        let timerChrono = null
 
         let FmajChrono = function () {
           let t = Math.max(0, tempsRestant)
@@ -445,6 +445,7 @@
           let oBouton = {
             'Fouiller derrière les cartons': function () {
               aPassSalarie = true
+              inventaire.pass = true
               FajouterObjet('Pass salarié')
               Fplay('ticket.mp3') // bruit trouvaille pass
               $('#retour8').html('<p style="color:#FFD27D;">Tu trouves un pass salarié pour déverrouiller le lecteur à la sortie sans déclencher l\'alarme.</p>')
@@ -485,7 +486,7 @@
           shtml += '</div>'
 
           let oBouton = {
-            'Pousser la porte': function () {$(this).on('dialogclose', Fscene11).dialog('close').dialog('destroy').remove()}
+            'Pousser la porte': function () {
             let code = $('#idCode631').val().trim()
           
            if (!inventaire.pass) { // Si joueur n'a pas le pass : -15s + afficher mess d'erreur 
@@ -513,6 +514,7 @@
         // FIN 1 : La liberté (Fscene11)
         let Fscene11 = function () {
           Fstop()
+          FstopZIK()
           clearInterval(timerChrono)
           Fplay('clairon.mp3') // son de win !
 
@@ -540,6 +542,7 @@
         // FIN 2 : Échec 1 - Alarme (Fscene9)
         let Fscene9 = function () {
           Fstop()
+          FstopZIK()
           clearInterval(timerChrono)
           Fplay('alarme.mp3') 
 
@@ -595,6 +598,7 @@
         // FIN 4 : ECHEC 3 - Attrapé par le monstre (FsceneFin4)
         let FsceneFin4 = function () {
           Fstop()
+          FstopZIK()
           clearInterval(timerChrono)
           Fplay('cri.mp3')
 
