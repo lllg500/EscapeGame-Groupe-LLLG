@@ -423,7 +423,7 @@
             show: {effect: 'blind'},
             width: 600,
           }
-          let $dial = $(shtml).dialog(oOption)
+          $(shtml).dialog(oOption)
         } // fin Fscene7
 
         // Fscene8 : La réserve
@@ -441,7 +441,6 @@
           let oBouton = {
             'Fouiller derrière les cartons': function () {
               aPassSalarie = true
-              inventaire.pass = true
               FajouterObjet('Pass salarié')
               Fplay('trouvaille.mp3') 
               $('#retour8').html('<p style="color:orange">Tu trouves un pass salarié pour déverrouiller le lecteur à la sortie sans déclencher l\'alarme.</p>')
