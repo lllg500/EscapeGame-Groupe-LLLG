@@ -471,6 +471,9 @@
           Fstop()
           Fplay('SCENE11.mp3')
 
+          let passValide = false // le joueur a utilisé son pass sur le lecteur
+          let codeValide = false // le joueur a validé le bon code
+
           let shtml = '<div>'
           shtml += '<p>Tu arrives enfin devant la porte de sortie. Un clavier numérique clignote sur le côté, tandis que des pas lourds approchent au bout du couloir.</p>'
           shtml += '<p style="font-size:11px; text-align:right;">ordre décroissant...</p>'
@@ -506,6 +509,27 @@
             width: 600,
           }
           $(shtml).dialog(oOption)
+
+          // Bouton "Utiliser le pass salarié"
+          $dial.find('#btnBadge').on('click', function () {
+          if (aPassSalarie) {
+          passValide = true
+          $('#retourSortie').html('<p style="color:#4CAF50; font-weight:bold;">Bip ! Le lecteur passe au vert : pass salarié accepté, sans déclencher l\'alarme.</p>')
+          } else {
+          $('#retourSortie').html(FdialogueRouge('"Je n\'ai aucun pass sur moi... il doit bien traîner quelque part."'))
+      }
+  })
+
+          // Bouton "Valider"
+          $dial.find('#btnValiderCode').on('click', function () {
+          if ($('#idCode631').val().trim() === '631') {
+          codeValide = true
+          $('#retourSortie').html('<p style="color:#4CAF50; font-weight:bold;">Bon code !</p>')
+          } else {
+          codeValide = false
+          $('#retourSortie').html(FdialogueRouge('Mauvais code !'))
+           }
+          })
         } // fin FsceneSortie
 
         // FIN 1 : La liberté (Fscene11)
