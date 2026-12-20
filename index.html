@@ -485,18 +485,19 @@
 
         let oBouton = {
         'Pousser la porte': function () {
-        let code = $('#idCode631').val().trim()
+        let code = $('#idCode631').val().trim() // Récupérer texte tapé dans case en enlevant espaces inutiles.
 
-        if (!aPassSalarie) {
+
+        if (!aPassSalarie) { // Le joueur a bien l'objet aPassSalarie dans inventaire ? Sinon -15s.
         FperdreTemps(15)
         $('#retourSortie').html(FdialogueRouge('"Tu n\'as pas le pass salarié ! (-15s)"'))
-        } else if (!passValide) {
+        } else if (!passValide) { // Il a bien cliqué sur le bouton pour badger ? Sinon -15s.
         FperdreTemps(15)
         $('#retourSortie').html(FdialogueRouge('"Passe d\'abord le pass salarié sur le lecteur ! (-15s)"'))
-        } else if (!codeValide || code !== '631') {
+        } else if (!codeValide || code !== '631') { // Il a validé le code 631 ? Sinon -15s. 
         FperdreTemps(15)
         $('#retourSortie').html(FdialogueRouge('"Mauvais code ! (-15s)"'))
-        } else {
+        } else { // Si tout bon : fermer et détruitre la fenêtre + lancer Fscene11.
         $(this).on('dialogclose', Fscene11).dialog('close').dialog('destroy').remove()
         }
       }
@@ -510,7 +511,7 @@
         }
 
         $(document).off('click', '#btnBadge').on('click', '#btnBadge', function () {
-        if (aPassSalarie) {
+        if (aPassSalarie) { // si aPassSalarie = vrai : passValide -> true + mess. Sinon -15s.
         passValide = true
         $('#retourSortie').html('<p style="color:green; font-weight:bold">Bip ! Le lecteur passe au vert : pass salarié accepté.</p>')
         } else {
@@ -521,7 +522,7 @@
 
         $(document).off('click', '#btnValiderCode').on('click', '#btnValiderCode', function () {
         let code = $('#idCode631').val().trim()
-        if (code == '631') {
+        if (code == '631') { // Si case = '631' : codeValide -> true + mess. Sinon codeValide = false + -15s.
         codeValide = true
         $('#retourSortie').html('<p style="color:green; font-weight:bold">Bon code !</p>')
         } else {
