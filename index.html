@@ -509,9 +509,7 @@
         width: 600,
         }
 
-        $(shtml).dialog(oOption)
-
-        $('#btnBadge').click(function () {
+        $(document).off('click', '#btnBadge').on('click', '#btnBadge', function () {
         if (aPassSalarie) {
         passValide = true
         $('#retourSortie').html('<p style="color:green; font-weight:bold">Bip ! Le lecteur passe au vert : pass salarié accepté.</p>')
@@ -519,9 +517,9 @@
         FperdreTemps(15)
         $('#retourSortie').html(FdialogueRouge('"Je n\'ai aucun pass sur moi ! (-15s)"'))
         }
-      })
+        })
 
-        $('#btnValiderCode').click(function () {
+        $(document).off('click', '#btnValiderCode').on('click', '#btnValiderCode', function () {
         let code = $('#idCode631').val().trim()
         if (code == '631') {
         codeValide = true
@@ -532,6 +530,8 @@
         $('#retourSortie').html(FdialogueRouge('"Mauvais code ! (-15s)"'))
         }
       })
+          
+      $(shtml).dialog(oOption)
       } // fin FsceneSortie
 
         // FIN 1 : La liberté (Fscene11)
